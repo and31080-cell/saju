@@ -1,24 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="naver-site-verification" content="d893bab511dabf72d91c24bebd372513d37348d6" />
-<title>명운당 | 사주풀이 신청</title>
-<meta name="description" content="생년월일시 네 글자에 새겨진 당신의 운명, 명운당에서 풀이해드립니다.">
-<meta name="robots" content="index, follow">
+<title>명운당 | 사주풀이 · 재회 웹툰 · 만세력</title>
+<meta name="description" content="생년월일시 네 글자에 새겨진 당신의 운명. 만세력 기반 사주풀이와 2D 한복 웹툰으로 보는 재회운, 20쪽 상세 사주·재회 리포트.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="명운당 | 사주풀이 신청">
-<meta property="og:description" content="생년월일시 네 글자에 새겨진 당신의 운명, 명운당에서 풀이해드립니다.">
-<meta property="og:image" content="symbol_logo.png">
+<meta property="og:title" content="명운당 | 사주풀이 · 재회 웹툰 · 만세력">
+<meta property="og:description" content="생년월일시 네 글자에 새겨진 당신의 운명. 만세력 기반 사주풀이와 2D 한복 웹툰으로 보는 재회운, 20쪽 상세 사주·재회 리포트.">
+<meta property="og:image" content="favicon-192.png">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <script type="module">
   /* ---------- Firebase (Firestore) 연동 ---------- */
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -79,369 +79,55 @@
     }
   };
 </script>
-<style>
-  :root{
-    --ink:#11121f;
-    --midnight:#1a1d33;
-    --midnight-2:#22273f;
-    --gold:#c9a24b;
-    --gold-soft:#e2c785;
-    --vermillion:#b7402f;
-    --parchment:#efe6d3;
-    --parchment-dim:#b9b3a0;
-    --line: rgba(201,162,75,0.25);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--ink);
-    color:var(--parchment);
-    font-family:'Noto Sans KR', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-  }
-  a{color:inherit;}
-  img,svg{display:block;max-width:100%;}
-
-  /* ---------- ambient stars ---------- */
-  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-  .star{position:absolute;background:var(--gold-soft);border-radius:50%;opacity:.5;animation:twinkle 4s ease-in-out infinite;}
-  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.75;}}
-
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
-  section.wrap{padding:88px 24px;}
-
-  /* ---------- nav ---------- */
-  header.nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(17,18,31,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
-  .logo{font-family:'Gowun Batang', serif;font-size:22px;letter-spacing:2px;color:var(--gold-soft);}
-  .logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--parchment-dim);font-family:'Noto Sans KR',sans-serif;margin-top:2px;}
-  .nav-cta{
-    font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;
-    background:var(--gold);color:#1a1408;border:none;cursor:pointer;
-    letter-spacing:.5px;
-  }
-
-  /* ---------- hero ---------- */
-  .hero{padding:88px 0 60px;text-align:center;position:relative;}
-  .eyebrow{
-    display:inline-block;font-size:12px;letter-spacing:3px;color:var(--gold-soft);
-    border:1px solid var(--line);padding:6px 16px;border-radius:999px;margin-bottom:28px;
-  }
-  h1{
-    font-family:'Song Myung', serif;
-    font-weight:400;
-    font-size:clamp(30px, 5vw, 52px);
-    line-height:1.35;
-    margin:0 0 20px;
-    color:var(--parchment);
-  }
-  h1 .accent{color:var(--gold-soft);}
-  .hero-sub{
-    max-width:520px;margin:0 auto 40px;color:var(--parchment-dim);font-size:16px;
-  }
-  .btn-primary{
-    display:inline-block;
-    background:linear-gradient(135deg, var(--gold-soft), var(--gold));
-    color:#1a1408;font-weight:700;font-size:16px;
-    padding:16px 38px;border-radius:999px;border:none;cursor:pointer;
-    text-decoration:none;letter-spacing:.3px;
-    box-shadow:0 10px 30px -10px rgba(201,162,75,0.55);
-    transition:transform .2s ease;
-  }
-  .btn-primary:hover{transform:translateY(-2px);}
-  .hero-note{margin-top:16px;font-size:12.5px;color:var(--parchment-dim);}
-
-  /* ---------- four pillars signature chart ---------- */
-  .chart-wrap{margin:64px auto 0;max-width:640px;}
-  .chart-label{font-size:12px;letter-spacing:2px;color:var(--parchment-dim);margin-bottom:14px;}
-  .pillars{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg, var(--midnight), var(--midnight-2));
-  }
-  .pillar{padding:20px 6px 22px;text-align:center;border-right:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease;}
-  .pillar:last-child{border-right:none;}
-  .pillar.show{opacity:1;transform:translateY(0);}
-  .pillar .name{font-size:11px;letter-spacing:2px;color:var(--gold-soft);margin-bottom:14px;}
-  .pillar .hanja{
-    font-family:'Gowun Batang', serif;font-size:34px;color:var(--parchment);
-    padding:10px 0;border-bottom:1px dashed var(--line);margin-bottom:10px;
-  }
-  .pillar .hanja.jiji{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-  .chart-caption{margin-top:14px;font-size:12px;color:var(--parchment-dim);text-align:center;}
-
-  /* ---------- sections ---------- */
-  section{padding:88px 0;position:relative;}
-  .section-head{text-align:center;max-width:560px;margin:0 auto 52px;}
-  .section-eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold-soft);margin-bottom:12px;}
-  .section-title{font-family:'Gowun Batang', serif;font-size:clamp(24px,3.2vw,32px);margin:0 0 22px;color:var(--parchment);}
-  .section-desc{color:var(--parchment-dim);font-size:15px;}
-
-  /* ---------- reunion (재회운) ---------- */
-  .reunion-section{
-    background:radial-gradient(ellipse at 50% 0%, rgba(183,64,47,0.14), transparent 60%);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .reunion-glyph{
-    width:64px;height:64px;margin:0 auto 20px;border:1px solid var(--vermillion);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Gowun Batang',serif;font-size:26px;color:#e8a89e;
-  }
-  .reunion-points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:840px;margin:0 auto 36px;}
-  .reunion-point{
-    background:var(--midnight);border:1px solid rgba(183,64,47,0.35);border-radius:16px;padding:26px 20px;text-align:center;
-    opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;
-  }
-  .reunion-point.show{opacity:1;transform:translateY(0);}
-  .reunion-point .num{font-family:'Gowun Batang',serif;color:#e8a89e;font-size:13px;letter-spacing:2px;margin-bottom:10px;}
-  .reunion-point h3{margin:0 0 8px;font-size:15.5px;color:var(--parchment);}
-  .reunion-point p{margin:0;font-size:13px;color:var(--parchment-dim);}
-  .reunion-note{
-    max-width:520px;margin:0 auto;text-align:center;font-size:13.5px;color:var(--parchment-dim);
-    border-left:2px solid var(--vermillion);padding-left:16px;text-align:left;
-  }
-  .reunion-video{max-width:840px;margin:32px auto 0;}
-  .reunion-video video{
-    width:100%;display:block;background:#000;border-radius:18px;
-    border:1px solid rgba(183,64,47,0.4);
-    box-shadow:0 20px 50px -20px rgba(183,64,47,0.55);
-    opacity:0;transition:opacity .5s ease;
-  }
-  .reunion-video video.is-playing{opacity:1;}
-  /* 모바일(특히 iOS Safari)에서 자동재생 직전에 잠깐 노출되는
-     기본 재생 버튼 오버레이를 감춥니다 */
-  .reunion-video video::-webkit-media-controls,
-  .reunion-video video::-webkit-media-controls-start-playback-button,
-  .reunion-video video::-webkit-media-controls-panel{
-    display:none !important;-webkit-appearance:none;opacity:0 !important;
-  }
-
-  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-  .reason-card{
-    background:var(--midnight);border:1px solid var(--line);border-radius:18px;padding:32px 24px;
-    opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease;
-  }
-  .reason-card.show{opacity:1;transform:translateY(0);}
-  .reason-glyph{font-family:'Gowun Batang',serif;font-size:30px;color:var(--gold-soft);margin-bottom:16px;}
-  .reason-card h3{margin:0 0 10px;font-size:17px;color:var(--parchment);font-weight:700;}
-  .reason-card p{margin:0;font-size:14px;color:var(--parchment-dim);}
-
-  .process{position:relative;}
-  .steps{max-width:640px;margin:0 auto;}
-  .step{
-    display:grid;grid-template-columns:56px 1fr;gap:22px;padding:26px 0;
-    border-bottom:1px solid var(--line);
-    opacity:0;transform:translateX(-14px);transition:opacity .6s ease, transform .6s ease;
-  }
-  .step.show{opacity:1;transform:translateX(0);}
-  .step:last-child{border-bottom:none;}
-  .step-num{
-    width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Gowun Batang',serif;font-size:20px;color:var(--gold-soft);
-  }
-  .step h3{margin:2px 0 6px;font-size:16px;color:var(--parchment);}
-  .step p{margin:0;font-size:14px;color:var(--parchment-dim);}
-
-  /* ---------- form ---------- */
-  .form-section{background:linear-gradient(180deg, transparent, rgba(183,64,47,0.06) 40%, transparent);}
-  .form-card{
-    max-width:560px;margin:0 auto;background:var(--midnight);
-    border:1px solid var(--line);border-radius:24px;padding:40px 32px;
-  }
-  .field{margin-bottom:22px;}
-  .field label{display:block;font-size:13px;color:var(--gold-soft);margin-bottom:8px;letter-spacing:.3px;}
-  .field .hint{font-size:11.5px;color:var(--parchment-dim);margin-top:6px;}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  input[type=text], input[type=email], select{
-    width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);
-    background:var(--ink);color:var(--parchment);font-size:14.5px;font-family:inherit;
-  }
-  input::placeholder{color:#665f4d;}
-
-  /* ---------- date/time picker triggers ---------- */
-  .picker-trigger{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:13px 14px;border-radius:10px;border:1px solid var(--line);
-    background:var(--ink);cursor:pointer;font-size:14.5px;color:var(--parchment);
-    user-select:none;
-  }
-  .picker-trigger:hover{border-color:var(--gold);}
-  .picker-trigger.disabled{opacity:.4;pointer-events:none;}
-  .picker-placeholder{color:#665f4d;}
-  .picker-icon{flex-shrink:0;opacity:.8;}
-
-  /* ---------- picker modals ---------- */
-  .picker-overlay{
-    position:fixed;inset:0;background:rgba(10,10,18,0.85);z-index:300;
-    display:none;align-items:center;justify-content:center;padding:20px;
-  }
-  .picker-box{background:var(--midnight);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:320px;width:100%;}
-  .picker-title{font-family:'Gowun Batang',serif;color:var(--gold-soft);font-size:15px;margin:0 0 16px;text-align:center;}
-  .picker-head{display:flex;gap:10px;}
-  .picker-head select{flex:1;padding:10px;border-radius:8px;font-size:13.5px;}
-  .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:16px;font-size:11px;color:var(--parchment-dim);text-align:center;}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;}
-  .cal-day{padding:9px 0;text-align:center;border-radius:8px;font-size:13px;color:var(--parchment);cursor:pointer;background:transparent;border:1px solid transparent;}
-  .cal-day:hover{border-color:var(--line);}
-  .cal-day.selected{background:var(--gold);color:#1a1408;font-weight:700;}
-  .cal-day.empty{visibility:hidden;cursor:default;}
-  .picker-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
-  .picker-cancel{background:transparent;border:1px solid var(--line);color:var(--parchment-dim);padding:10px 18px;border-radius:10px;cursor:pointer;font-size:13px;font-family:inherit;}
-  .picker-confirm{width:auto;padding:10px 24px;}
-  .radio-group{display:flex;gap:10px;}
-  .radio-pill{flex:1;}
-  .radio-pill input{display:none;}
-  .radio-pill label{
-    display:block;text-align:center;padding:11px 8px;border-radius:10px;
-    border:1px solid var(--line);color:var(--parchment-dim);font-size:13.5px;cursor:pointer;
-    margin:0;transition:all .15s ease;
-  }
-  .radio-pill input:checked + label{
-    background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700;
-  }
-  .checkbox-row{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--parchment-dim);margin-bottom:26px;}
-  .checkbox-row input{margin-top:3px;}
-  .checkbox-row a{color:var(--gold-soft);text-decoration:underline;}
-  .interest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-  .check-pill input{display:none;}
-  .check-pill label{
-    display:block;text-align:center;padding:11px 6px;border-radius:10px;
-    border:1px solid var(--line);color:var(--parchment-dim);font-size:13px;cursor:pointer;
-    margin:0;transition:all .15s ease;
-  }
-  .check-pill input:checked + label{
-    background:var(--vermillion);color:#fbe9e5;border-color:var(--vermillion);font-weight:700;
-  }
-  .submit-btn{
-    width:100%;padding:16px;border-radius:12px;border:none;
-    background:linear-gradient(135deg, var(--gold-soft), var(--gold));
-    color:#1a1408;font-weight:800;font-size:16px;cursor:pointer;letter-spacing:.3px;
-  }
-  .submit-btn:disabled{opacity:.5;cursor:not-allowed;}
-  .form-foot-note{text-align:center;font-size:11.5px;color:var(--parchment-dim);margin-top:16px;}
-
-  .success-box{display:none;text-align:center;padding:20px 8px;}
-  .success-box .mark{font-family:'Gowun Batang',serif;font-size:38px;color:var(--gold-soft);margin-bottom:14px;}
-  .success-box h3{margin:0 0 8px;font-size:19px;color:var(--parchment);}
-  .success-box p{margin:0;font-size:14px;color:var(--parchment-dim);}
-
-  footer{padding:48px 0 32px;text-align:center;border-top:1px solid var(--line);}
-  footer .foot-logo{font-family:'Gowun Batang',serif;font-size:16px;color:var(--gold-soft);margin-bottom:8px;}
-  footer p{font-size:11.5px;color:var(--parchment-dim);margin:4px 0;}
-  footer .foot-links{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:14px;}
-  footer .admin-link{display:inline-block;font-size:11px;color:#4a4636;text-decoration:none;}
-  footer .kakao-link{display:inline-block;font-size:11px;color:var(--parchment-dim);text-decoration:none;}
-  footer .kakao-link:hover{color:var(--gold-soft);}
-
-  /* ---------- 카카오톡 플로팅 버튼 (하단 우측 고정) ---------- */
-  .kakao-float{
-    position:fixed;right:22px;bottom:22px;z-index:70;
-    width:56px;height:56px;border-radius:50%;
-    background:#FEE500;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 12px 26px -8px rgba(0,0,0,0.55);
-    text-decoration:none;transition:transform .2s ease, box-shadow .2s ease;
-  }
-  .kakao-float:hover{transform:translateY(-3px);box-shadow:0 16px 30px -8px rgba(0,0,0,0.6);}
-  .kakao-float svg{width:28px;height:28px;display:block;}
-  @media (max-width:600px){
-    .kakao-float{right:16px;bottom:16px;width:50px;height:50px;}
-    .kakao-float svg{width:25px;height:25px;}
-  }
-
-  @media (max-width:720px){
-    .reasons{grid-template-columns:1fr;}
-    .row2{grid-template-columns:1fr;}
-    .pillar .hanja{font-size:24px;}
-    .form-card{padding:32px 20px;}
-    .interest-grid{grid-template-columns:repeat(2,1fr);}
-    .reunion-points{grid-template-columns:1fr;}
-    .reunion-point{text-align:left;}
-  }
-
-  /* ---------- admin ---------- */
-  #adminOverlay{
-    position:fixed;inset:0;background:rgba(10,10,18,0.95);z-index:200;
-    display:none;align-items:center;justify-content:center;padding:20px;
-  }
-  .admin-box{background:var(--midnight);border:1px solid var(--line);border-radius:16px;padding:32px;max-width:360px;width:100%;text-align:center;}
-  .admin-box input{margin:16px 0;text-align:center;}
-  #adminPanel{
-    position:fixed;inset:0;background:var(--ink);z-index:150;display:none;overflow-y:auto;padding:32px 20px 60px;
-  }
-  .admin-header{max-width:1000px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  .admin-header h2{font-family:'Gowun Batang',serif;color:var(--gold-soft);margin:0;}
-  .admin-tabs{display:flex;gap:8px;}
-  .admin-tab{
-    background:transparent;border:1px solid var(--line);color:var(--parchment-dim);
-    padding:9px 18px;border-radius:999px;font-size:13px;cursor:pointer;
-  }
-  .admin-tab.active{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700;}
-  .admin-actions button{
-    background:var(--midnight);border:1px solid var(--line);color:var(--parchment);
-    padding:9px 16px;border-radius:8px;font-size:13px;cursor:pointer;margin-left:8px;
-  }
-  .admin-actions button.danger{border-color:var(--vermillion);color:#e8a89e;}
-  table{width:100%;max-width:1000px;margin:0 auto;border-collapse:collapse;font-size:13px;}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;}
-  th{color:var(--gold-soft);font-weight:700;}
-  td.del{cursor:pointer;color:#e8a89e;}
-  .empty-state{text-align:center;color:var(--parchment-dim);padding:60px 0;}
-
-  /* ---------- admin: 홈페이지 문구 관리 ---------- */
-  .settings-intro{font-size:13px;color:var(--parchment-dim);margin:0 0 20px;}
-  .settings-group{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;background:var(--midnight);}
-  .settings-group summary{
-    cursor:pointer;padding:15px 18px;font-size:14.5px;font-weight:700;color:var(--gold-soft);
-    list-style:none;display:flex;align-items:center;justify-content:space-between;
-  }
-  .settings-group summary::-webkit-details-marker{display:none;}
-  .settings-group summary::after{content:'+';font-size:18px;color:var(--parchment-dim);transition:transform .2s ease;}
-  .settings-group[open] summary::after{content:'−';}
-  .settings-group .settings-body{padding:4px 18px 18px;border-top:1px solid var(--line);}
-  .settings-field{margin-top:16px;}
-  .settings-field label{display:block;font-size:12.5px;color:var(--parchment-dim);margin-bottom:6px;}
-  .settings-field textarea, .settings-field input[type=text]{
-    width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
-    background:var(--ink);color:var(--parchment);font-size:14px;font-family:inherit;resize:vertical;
-  }
-  .settings-save-bar{
-    position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;
-    padding:14px 0 4px;margin-top:6px;background:linear-gradient(0deg, var(--ink) 60%, transparent);
-  }
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"출생시간을 몰라도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 출생시간을 모르시면 시주를 생략하고 년·월·일 3주로 풀이합니다. 시간을 아시면 더 정밀하게 풀이합니다."}},
+    {"@type":"Question","name":"결과는 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"입금 확인 후 24시간 이내에 카카오톡 또는 이메일로 안내드립니다. 20쪽 상세 PDF 리포트는 영업일 기준 최대 2일이 걸립니다."}},
+    {"@type":"Question","name":"환불이 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"풀이 착수 전에는 전액 환불이 가능하며, 착수 후에는 진행 정도에 따라 환불 금액이 달라집니다. 결과물 제공 후에는 단순 변심 환불이 제한됩니다."}},
+    {"@type":"Question","name":"개인정보는 어떻게 처리되나요?","acceptedAnswer":{"@type":"Answer","text":"신청·상담 목적으로만 이용하고 목적 달성 후 30일 이내에 파기합니다. 자세한 내용은 개인정보 처리방침에서 확인하실 수 있습니다."}}
+  ]
+}
+</script>
 </head>
 <body>
 
-<div class="sky" id="sky"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="logo" style="display:flex;align-items:center;gap:10px;">
+    <a class="logo" href="#top" aria-label="명운당 홈">
       <span>명운당<small>命 運 堂</small></span>
-    </div>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#sajuCheck">무료 만세력·웹툰</a>
+      <a href="#reunion">재회운</a>
+      <a href="#pricing">상품·20p 리포트</a>
+      <a href="#faq">FAQ</a>
+      <a href="#applyForm">신청</a>
+    </nav>
     <button class="nav-cta" id="navCtaBtn" onclick="document.getElementById('applyForm').scrollIntoView({behavior:'smooth'})">사주풀이</button>
   </div>
 </header>
 
-<main>
+<main id="top">
+  <!-- ================= HERO ================= -->
   <section class="hero wrap">
-    <span class="eyebrow" id="heroEyebrow">사주풀이 이벤트</span>
+    <span class="eyebrow" id="heroEyebrow">사주풀이 · 재회운 특화 상담</span>
     <h1 id="heroTitle">年 · 月 · 日 · 時<br>네 개의 기둥에 새겨진<br><span class="accent">당신의 운명을 풀어드립니다</span></h1>
     <p class="hero-sub" id="heroSub">생년월일시 네 글자만으로 완성되는 사주팔자. 명운당 정통 명리학자가 당신의 사주 원국을 풀이해드립니다.</p>
-    <a class="btn-primary" id="heroBtn" href="#applyForm">사주풀이 신청하기</a>
-    <p class="hero-note" id="heroNote">신청 후 24시간 이내 카카오톡으로 결과를 안내드립니다</p>
+    <div class="hero-actions">
+      <a class="btn-primary" id="heroBtn" href="#sajuCheck">내 만세력·재회 웹툰 무료로 보기 →</a>
+      <a class="btn-ghost" href="#pricing">20쪽 리포트 구성 보기</a>
+    </div>
+    <p class="hero-note" id="heroNote">신청 후 24시간 이내 카카오톡 또는 이메일로 결과를 안내드립니다</p>
+    <div class="hero-badges" aria-label="서비스 특징">
+      <span><b>만세력</b> 절기·일진 자동 계산</span>
+      <span><b>2D 한복 웹툰</b> 입력값마다 다른 스토리</span>
+      <span><b>20쪽 PDF</b> 상세 사주·재회 리포트</span>
+    </div>
 
     <div class="chart-wrap">
       <p class="chart-label" id="chartLabel">사주 명식 예시 (SAMPLE)</p>
@@ -451,15 +137,110 @@
         <div class="pillar"><div class="name">월주 月</div><div class="hanja">丙</div><div class="hanja jiji">寅</div></div>
         <div class="pillar"><div class="name">년주 年</div><div class="hanja">甲</div><div class="hanja jiji">子</div></div>
       </div>
-      <p class="chart-caption" id="chartCaption">신청서를 남기시면 당신만의 사주 원국을 직접 풀이해드립니다</p>
+      <p class="chart-caption" id="chartCaption">아래에서 내 생년월일을 넣으면 진짜 내 사주 명식으로 바뀝니다</p>
     </div>
   </section>
 
-  <section class="reunion-section">
-    <div class="wrap">
+  <!-- ================= 무료 만세력 · 웹툰 체험 ================= -->
+  <section class="saju-section" id="sajuCheck">
+    <div class="wrap" style="padding-top:84px;padding-bottom:84px;">
+      <div class="section-head">
+        <div class="section-eyebrow">FREE SAJU CHECK · 무료 체험</div>
+        <h2 class="section-title">생년월일만 넣으면,<br>네 사주가 웹툰으로 살아나</h2>
+        <p class="section-desc">실제 만세력(절기·일진)으로 년주·월주·일주·시주와 오행, 궁합을 계산해요. 입력한 생년월일과 상대방 생년월일에 따라 명식·오행·궁합 점수·웹툰 대사가 전부 달라집니다.</p>
+      </div>
+
+      <div class="saju-flow" aria-hidden="true">
+        <span class="on">1. 생년월일 입력</span><i>→</i>
+        <span>2. 만세력 계산</span><i>→</i>
+        <span>3. 한복 웹툰 스토리</span><i>→</i>
+        <span>4. 20p 상세 리포트</span>
+      </div>
+
+      <form class="check-card" id="checkForm" novalidate>
+        <div class="check-card-head">
+          <div>
+            <h3>내 만세력 · 재회 웹툰 체험</h3>
+            <p>본인 생년월일·시간·성별을 넣고, 상대방 생년월일을 넣으면 2인 궁합까지 계산해요.</p>
+          </div>
+          <span class="check-free">무료 체험</span>
+        </div>
+
+        <div class="check-grid">
+          <div class="field">
+            <label class="field-label">성별<span class="req">필수</span></label>
+            <div class="radio-group">
+              <div class="radio-pill"><input type="radio" name="e-gender" id="eg-m" value="남자"><label for="eg-m">남자</label></div>
+              <div class="radio-pill"><input type="radio" name="e-gender" id="eg-f" value="여자"><label for="eg-f">여자</label></div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">달력<span class="req">필수</span></label>
+            <div class="radio-group">
+              <div class="radio-pill"><input type="radio" name="e-calendar" id="ec-solar" value="양력" checked><label for="ec-solar">양력</label></div>
+              <div class="radio-pill"><input type="radio" name="e-calendar" id="ec-lunar" value="음력"><label for="ec-lunar">음력</label></div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">내 생년월일<span class="req">필수</span></label>
+            <div class="picker-trigger" id="eBirthTrigger" tabindex="0" role="button" aria-label="내 생년월일 선택">
+              <span id="eBirthDisplay" class="picker-placeholder">날짜를 선택해주세요</span>
+              <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </div>
+            <input type="hidden" id="e-birth">
+          </div>
+          <div class="field">
+            <label class="field-label">태어난 시간<span class="opt">모르면 체크</span></label>
+            <div class="radio-group" style="flex-wrap:nowrap;gap:8px;">
+              <div class="picker-trigger" id="eTimeTrigger" tabindex="0" role="button" aria-label="태어난 시간 선택" style="flex:1;min-width:0;">
+                <span id="eTimeDisplay" class="picker-placeholder">시간을 선택해주세요</span>
+                <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+              <input type="hidden" id="e-time">
+              <div class="radio-pill" style="flex:0 0 92px;">
+                <input type="checkbox" id="e-time-unknown">
+                <label for="e-time-unknown">시간 모름</label>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label class="field-label">상대방 생년월일<span class="opt">선택 · 넣으면 2인 궁합·재회 확률 계산</span></label>
+            <div class="check-grid" style="gap:10px 12px;">
+              <div class="picker-trigger" id="eExBirthTrigger" tabindex="0" role="button" aria-label="상대방 생년월일 선택 (선택)">
+                <span id="eExBirthDisplay" class="picker-placeholder">상대방 생년월일 (선택)</span>
+                <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              </div>
+              <input type="hidden" id="e-ex-birth">
+              <div class="radio-group">
+                <div class="radio-pill" style="flex:0 0 auto;"><input type="radio" name="e-ex-gender" id="eeg-m" value="남자"><label for="eeg-m" style="padding:11px 14px;">상대 남</label></div>
+                <div class="radio-pill" style="flex:0 0 auto;"><input type="radio" name="e-ex-gender" id="eeg-f" value="여자"><label for="eeg-f" style="padding:11px 14px;">상대 여</label></div>
+              </div>
+            </div>
+            <p class="hint">상대방 생년월일은 양력 기준으로 입력해주세요. 비워두면 내 사주만으로 다음 인연의 골든타임을 봐드려요.</p>
+          </div>
+        </div>
+
+        <div class="form-error" id="checkError" role="alert"></div>
+
+        <div class="check-actions">
+          <button type="submit" class="btn-primary" id="checkSubmitBtn">내 사주로 웹툰 보기 →</button>
+          <p class="check-actions-note">무료 · 회원가입 없음 · 입력한 정보는 이 브라우저에서만 계산됩니다</p>
+        </div>
+      </form>
+
+      <div class="ms-result is-empty" id="msResult" aria-live="polite">
+        <div id="msChartMount"></div>
+        <div id="wtMount"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 재회운 ================= -->
+  <section class="reunion-section" id="reunion">
+    <div class="wrap" style="padding-top:84px;padding-bottom:84px;">
       <div class="section-head">
         <div class="reunion-glyph">重逢</div>
-        <div class="section-eyebrow" id="reunionEyebrow" style="color:#e8a89e;">재회운 특화 상담</div>
+        <div class="section-eyebrow" id="reunionEyebrow" style="color:#f0b3aa;">재회운 특화 상담</div>
         <h2 class="section-title" id="reunionTitle">헤어진 그 사람,<br>정말 다시 만날 수 있을까요?</h2>
         <p class="section-desc" id="reunionDesc">재회는 감정만으로는 알 수 없습니다. 두 사람이 다시 이어지는 시기와 방식은 사주에 이미 새겨져 있습니다. 상담을 받으신 많은 분들이 "어떻게 이렇게까지 맞을까" 놀라시는 부분이 바로 재회운입니다.</p>
       </div>
@@ -478,7 +259,8 @@
     </div>
   </section>
 
-  <section class="wrap">
+  <!-- ================= 왜 사주를 봐야 할까요 ================= -->
+  <section class="wrap" id="why">
     <div class="section-head">
       <h2 class="section-title" id="reasonsTitle">왜 사주를 봐야 할까요</h2>
       <p class="section-desc" id="reasonsDesc">태어난 순간의 기운은 평생 바뀌지 않는 나만의 지도입니다</p>
@@ -490,7 +272,89 @@
     </div>
   </section>
 
-  <section class="wrap process">
+  <!-- ================= 상품 · 가격 · 20p 리포트 ================= -->
+  <section class="pricing-section" id="pricing">
+    <div class="wrap" style="padding-top:84px;padding-bottom:84px;">
+      <div class="section-head">
+        <div class="section-eyebrow">PRICING &amp; REPORT</div>
+        <h2 class="section-title">한 번 풀이로 끝내지 않고,<br>다음 수가 보이게 풀어드립니다</h2>
+        <p class="section-desc">신청서를 남기시면 카카오톡 또는 이메일로 가격과 입금 방법을 안내드립니다. 입금이 확인되면 풀이를 시작합니다.</p>
+      </div>
+
+      <div class="plans plans--single">
+        <article class="plan is-featured" data-plan-card="report20">
+          <span class="plan-badge">오픈 특가 30% 할인 · 20쪽 PDF 통합본</span>
+          <p class="plan-kicker">ALL-IN-ONE · 20-PAGE REPORT</p>
+          <h3 class="plan-name">명운당 정통사주 · 재회·궁합<br>20p 종합 심층 리포트</h3>
+          <p class="plan-desc">기본 사주풀이 + 재회·궁합 심층 분석 + 20쪽 PDF 리포트를 고민 없이 한 번에 다 담았습니다.</p>
+          <p class="plan-price"><del style="color:rgba(244,238,225,.48);font-size:17px;font-weight:500;margin-right:8px;">정가 9,900원</del><b style="color:#f0cf7b;font-size:32px;">6,900원</b><small style="color:#ff9aa2;font-weight:700;margin-left:6px;">30% OFF</small></p>
+          <ul class="plan-list">
+            <li>정통 만세력 사주 원국표 · 야자시/조자시 정밀 비교</li>
+            <li>오행 밸런스 · 십신 · 성격·재물·직업·건강 핵심 풀이</li>
+            <li>본인 + 상대 2인 궁합 매트릭스 · 합충 · 재회 가능성 진단</li>
+            <li>연애 스타일 · 먼저 연락 vs 기다림 · 2027년 월별 흐름</li>
+            <li>입금 확인 후 맞춤 20쪽 PDF 리포트 이메일 발송</li>
+          </ul>
+          <a class="plan-btn" href="#applyForm" data-plan="report20">오픈 특가 6,900원으로 신청하기 →</a>
+        </article>
+      </div>
+      <p class="plan-foot">모든 상품은 풀이 착수 전 전액 환불이 가능합니다. 자세한 기준은 <button type="button" class="legal-link-btn" data-legal-open="refund" style="font-size:12px;">환불 및 서비스 안내</button>를 확인해주세요.</p>
+
+      <div class="report-preview" id="reportPreview">
+        <div class="rp-mock" aria-hidden="true">
+          <div class="rp-page rp-page--back1">
+            <p class="rp-page-kicker">MYEONGDANG REPORT</p>
+            <p class="rp-page-title">사주 원국표</p>
+            <div class="rp-page-line w85"></div><div class="rp-page-line w70"></div><div class="rp-page-line"></div><div class="rp-page-line w55"></div>
+          </div>
+          <div class="rp-page rp-page--back2">
+            <p class="rp-page-kicker">COMPATIBILITY</p>
+            <p class="rp-page-title">재회 가능성</p>
+            <div class="rp-page-donut"></div>
+            <div class="rp-page-line w85"></div><div class="rp-page-line w70"></div>
+          </div>
+          <div class="rp-page rp-page--front">
+            <p class="rp-page-kicker">정통 만세력 · 20 PAGES</p>
+            <p class="rp-page-title">사주·재회<br>상세 리포트</p>
+            <div class="rp-page-chart">
+              <i style="height:78%;background:#57a773"></i>
+              <i style="height:42%;background:#e0603f"></i>
+              <i style="height:60%;background:#d4ad57"></i>
+              <i style="height:28%;background:#aab4c8"></i>
+              <i style="height:66%;background:#5b8de0"></i>
+            </div>
+            <div class="rp-page-line w85"></div><div class="rp-page-line w70"></div><div class="rp-page-line w55"></div>
+          </div>
+        </div>
+        <div class="rp-copy">
+          <p class="ms-kicker" style="margin-bottom:6px;">20-PAGE REPORT PREVIEW</p>
+          <h3>20쪽 상세 리포트에는 이런 내용이 담겨요</h3>
+          <p>만세력 계산 결과를 표·차트·문장으로 정리한 PDF 리포트를 이메일로 보내드립니다. 표지와 요약을 포함해 총 20쪽 분량입니다.</p>
+          <ol class="rp-toc">
+            <li>표지 &amp; 이용 안내</li>
+            <li>사주 원국표 (시·일·월·년)</li>
+            <li>야자시·조자시 비교 / 절기 기준</li>
+            <li>오행 분포 차트와 부족한 기운</li>
+            <li>일간 성격·기질 분석</li>
+            <li>십신 구조와 타고난 강점</li>
+            <li>재물운 &amp; 돈의 흐름</li>
+            <li>직업·사업 적성</li>
+            <li>애정 성향과 연애 패턴</li>
+            <li>재회 가능성 진단</li>
+            <li class="is-more">…그리고 10개 장 더 (궁합·합충·골든타임·2027 월별 흐름·대운·개운법·요약)</li>
+          </ol>
+          <div class="rp-actions">
+            <a class="btn-primary" href="#applyForm" data-plan="report20" style="padding:13px 22px;font-size:14.5px;">20p 리포트 신청하기 →</a>
+            <a class="btn-ghost" href="#sajuCheck">무료 만세력·웹툰 먼저 보기</a>
+          </div>
+          <p class="plan-foot" style="text-align:left;margin-top:12px;">* 샘플 목차이며, 실제 리포트는 입력하신 생년월일·성별·주제에 맞춰 작성됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 신청부터 상담까지 ================= -->
+  <section class="wrap process" id="process">
     <div class="section-head">
       <div class="section-eyebrow" id="processEyebrow">HOW IT WORKS</div>
       <h2 class="section-title" id="processTitle">신청부터 상담까지</h2>
@@ -502,6 +366,24 @@
     </div>
   </section>
 
+  <!-- ================= FAQ ================= -->
+  <section class="wrap" id="faq">
+    <div class="section-head">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">신청 전에 자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary>출생시간을 몰라도 되나요?</summary><p>네. 출생시간을 모르시면 시주를 생략하고 년·월·일 3주로 풀이합니다. 시간을 아시면 더 정밀하게 풀이해 드립니다.</p></details>
+      <details class="faq-item"><summary>결과는 얼마나 걸리나요?</summary><p>입금 확인 후 24시간 이내에 카카오톡 또는 이메일로 안내드립니다. 20쪽 상세 PDF 리포트는 영업일 기준 최대 2일이 걸립니다.</p></details>
+      <details class="faq-item"><summary>상대방 생년월일이 꼭 필요한가요?</summary><p>재회·궁합 풀이에서 상대방 생년월일을 넣으면 두 사람의 천간·지지 합충과 오행 보완까지 계산합니다. 모르셔도 본인 사주 기준 풀이는 가능합니다.</p></details>
+      <details class="faq-item"><summary>결제는 어떻게 하나요?</summary><p>신청서를 남기면 카카오톡 또는 이메일로 가격과 입금 계좌를 안내드립니다. 입금이 확인된 뒤 풀이를 시작합니다.</p></details>
+      <details class="faq-item"><summary>환불이 가능한가요?</summary><p>풀이 착수 전에는 전액 환불이 가능합니다. 착수 후에는 진행 정도에 따라 환불 금액이 달라지며, 결과물 제공 후에는 단순 변심 환불이 제한됩니다. 자세한 내용은 <button type="button" class="legal-link-btn" data-legal-open="refund">환불 및 서비스 안내</button>를 확인해주세요.</p></details>
+      <details class="faq-item"><summary>개인정보는 어떻게 처리되나요?</summary><p>신청·상담 목적으로만 이용하고, 목적 달성 후 30일 이내에 파기합니다. 자세한 내용은 <button type="button" class="legal-link-btn" data-legal-open="privacy">개인정보 처리방침</button>을 참고해주세요.</p></details>
+      <details class="faq-item"><summary>사주 풀이는 얼마나 믿을 수 있나요?</summary><p>전통 명리학(만세력) 계산을 기반으로 한 참고용 콘텐츠입니다. 의료·법률·금융 자문을 대체하지 않으며, 중요한 결정은 전문가와 상담하시길 권합니다.</p></details>
+    </div>
+  </section>
+
+  <!-- ================= 신청 폼 ================= -->
   <section class="wrap form-section" id="applyForm">
     <div class="section-head">
       <div class="section-eyebrow" id="formEyebrow">APPLICATION</div>
@@ -510,42 +392,36 @@
     </div>
 
     <div class="form-card">
-      <form id="leadForm">
+      <form id="leadForm" novalidate>
+        <div class="form-plan-pill">
+          <div>선택한 상품 · <b id="selectedPlanLabel">20p 상세 사주·재회 리포트</b><br><span id="selectedPlanNote">신청 후 카카오톡·이메일로 가격과 입금 방법을 안내드립니다</span></div>
+        </div>
+
+        <input type="hidden" id="f-plan" value="report20">
+
         <div class="field">
-          <label for="f-name">이름</label>
-          <input type="text" id="f-name" placeholder="홍길동" required>
+          <label for="f-name">이름<span class="req">필수</span></label>
+          <input type="text" id="f-name" placeholder="홍길동" required autocomplete="name">
           <p class="hint">한글로만 입력해주세요 (영어, 숫자 입력 불가)</p>
         </div>
 
         <div class="field">
-          <label>성별</label>
+          <label class="field-label">성별<span class="req">필수</span></label>
           <div class="radio-group">
-            <div class="radio-pill">
-              <input type="radio" name="gender" id="g-m" value="남자" required>
-              <label for="g-m">남자</label>
-            </div>
-            <div class="radio-pill">
-              <input type="radio" name="gender" id="g-f" value="여자">
-              <label for="g-f">여자</label>
-            </div>
+            <div class="radio-pill"><input type="radio" name="gender" id="g-m" value="남자" required><label for="g-m">남자</label></div>
+            <div class="radio-pill"><input type="radio" name="gender" id="g-f" value="여자"><label for="g-f">여자</label></div>
           </div>
         </div>
 
         <div class="field">
-          <label>생년월일</label>
+          <label class="field-label">생년월일<span class="req">필수</span></label>
           <div class="row2" style="margin-bottom:10px;">
             <div class="radio-group">
-              <div class="radio-pill">
-                <input type="radio" name="calendar" id="c-solar" value="양력" checked>
-                <label for="c-solar">양력</label>
-              </div>
-              <div class="radio-pill">
-                <input type="radio" name="calendar" id="c-lunar" value="음력">
-                <label for="c-lunar">음력</label>
-              </div>
+              <div class="radio-pill"><input type="radio" name="calendar" id="c-solar" value="양력" checked><label for="c-solar">양력</label></div>
+              <div class="radio-pill"><input type="radio" name="calendar" id="c-lunar" value="음력"><label for="c-lunar">음력</label></div>
             </div>
           </div>
-          <div class="picker-trigger" id="birthTrigger" tabindex="0" role="button">
+          <div class="picker-trigger" id="birthTrigger" tabindex="0" role="button" aria-label="생년월일 선택">
             <span id="birthDisplay" class="picker-placeholder">날짜를 선택해주세요</span>
             <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           </div>
@@ -553,33 +429,41 @@
         </div>
 
         <div class="field">
-          <label for="f-time">태어난 시간</label>
+          <label class="field-label" for="timeTrigger">태어난 시간</label>
           <div class="row2">
-            <div class="picker-trigger" id="timeTrigger" tabindex="0" role="button">
+            <div class="picker-trigger" id="timeTrigger" tabindex="0" role="button" aria-label="태어난 시간 선택">
               <span id="timeDisplay" class="picker-placeholder">시간을 선택해주세요</span>
               <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             </div>
             <input type="hidden" id="f-time">
             <div class="radio-pill">
               <input type="checkbox" id="f-time-unknown">
-              <label for="f-time-unknown" style="display:flex;align-items:center;justify-content:center;height:100%;">시간 모름</label>
+              <label for="f-time-unknown">시간 모름</label>
             </div>
           </div>
           <p class="hint">정확한 시간을 모르셔도 풀이는 가능합니다</p>
         </div>
 
-     <div class="field">
-  <label for="f-kakao">카카오톡 ID (선택)</label>
-  <input type="text" id="f-kakao" placeholder="카카오톡으로 상담을 원하시면 입력해주세요">
-</div>
-
-<div class="field">
-  <label for="f-email">이메일 주소 (선택)</label>
-  <input type="email" id="f-email" placeholder="example@email.com">
-</div>
-
         <div class="field">
-          <label>받고 싶은 상담을 선택해주세요 (중복 선택 가능)</label>
+          <label class="field-label">연락처 <span class="req">이메일·카톡 중 최소 1개 필수</span></label>
+          <div class="row2">
+            <div>
+              <label for="f-kakao" style="color:var(--parchment-dim);font-size:12px;">카카오톡 ID</label>
+              <input type="text" id="f-kakao" placeholder="예: myeongdang" autocomplete="off">
+            </div>
+            <div>
+              <label for="f-email" style="color:var(--parchment-dim);font-size:12px;">이메일 주소</label>
+              <input type="email" id="f-email" placeholder="example@email.com" autocomplete="email">
+            </div>
+          </div>
+          <p class="hint">결과 안내와 20p PDF 리포트를 보내드리는 곳이에요. 카카오톡 ID 또는 이메일 주소 중 하나는 꼭 남겨주세요.</p>
+        </div>
+
+        <div class="form-error" id="leadError" role="alert"></div>
+
+        <div class="field" style="margin-top:22px;">
+          <label class="field-label">특히 더 깊게 풀어 드릴 고민을 골라 주세요 <span class="opt">중복 선택 가능</span></label>
+          <p class="field-hint" style="margin:2px 0 10px;color:#d8c4f2;font-size:12.5px;line-height:1.55;">※ 기본 20쪽 전체 리포트(재물·연애·직업·건강·대운)는 모두 포함되며, 고르신 항목은 +3~5쪽 심층 섹션으로 더 자세히 써 드려요.</p>
           <div class="interest-grid">
             <div class="check-pill"><input type="checkbox" name="interest" id="int-reunion" value="재회운"><label for="int-reunion">재회운</label></div>
             <div class="check-pill"><input type="checkbox" name="interest" id="int-love" value="애정운"><label for="int-love">애정운</label></div>
@@ -590,24 +474,18 @@
             <div class="check-pill"><input type="checkbox" name="interest" id="int-year" value="신년운세"><label for="int-year">신년운세</label></div>
             <div class="check-pill"><input type="checkbox" name="interest" id="int-move" value="이사·이직운"><label for="int-move">이사·이직운</label></div>
           </div>
-          <div id="reunionFields" style="display:none;margin-top:16px;padding:18px;border:1px solid rgba(183,64,47,0.35);border-radius:14px;background:rgba(183,64,47,0.06);">
-            <p class="hint" style="margin:0 0 14px;color:#e8a89e;">재회운을 선택하셨네요 — 상대방 정보를 함께 남겨주시면 더 정확하게 풀이해드립니다</p>
+          <div id="reunionFields" class="reunion-extra" style="display:none;">
+            <p class="reunion-extra-title">재회운을 선택하셨네요 — 상대방 정보를 함께 남겨주시면 더 정확하게 풀이해드립니다</p>
             <div class="field" style="margin-bottom:16px;">
-              <label>상대방 성별</label>
+              <label class="field-label">상대방 성별</label>
               <div class="radio-group">
-                <div class="radio-pill">
-                  <input type="radio" name="exGender" id="ex-m" value="남자">
-                  <label for="ex-m">남자</label>
-                </div>
-                <div class="radio-pill">
-                  <input type="radio" name="exGender" id="ex-f" value="여자">
-                  <label for="ex-f">여자</label>
-                </div>
+                <div class="radio-pill"><input type="radio" name="exGender" id="ex-m" value="남자"><label for="ex-m">남자</label></div>
+                <div class="radio-pill"><input type="radio" name="exGender" id="ex-f" value="여자"><label for="ex-f">여자</label></div>
               </div>
             </div>
             <div class="field" style="margin-bottom:16px;">
-              <label>상대방 생년월일</label>
-              <div class="picker-trigger" id="exBirthTrigger" tabindex="0" role="button">
+              <label class="field-label">상대방 생년월일</label>
+              <div class="picker-trigger" id="exBirthTrigger" tabindex="0" role="button" aria-label="상대방 생년월일 선택">
                 <span id="exBirthDisplay" class="picker-placeholder">날짜를 선택해주세요</span>
                 <svg class="picker-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a24b" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
               </div>
@@ -619,19 +497,38 @@
             </div>
             <div class="field" style="margin-bottom:0;">
               <label for="f-situation">상황 설명 (선택)</label>
-              <textarea id="f-situation" maxlength="1500" rows="5" placeholder="헤어진 이유, 현재 상황, 궁금한 점 등을 자유롭게 남겨주시면 상담에 참고하겠습니다." style="width:100%;resize:vertical;background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--parchment);font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.6;"></textarea>
-              <p class="hint" id="situationCount" style="margin:6px 0 0;text-align:right;color:var(--parchment-dim);font-size:12px;">0 / 1,500자</p>
+              <textarea id="f-situation" maxlength="1500" rows="5" placeholder="헤어진 이유, 현재 상황, 궁금한 점 등을 자유롭게 남겨주시면 상담에 참고하겠습니다."></textarea>
+              <p class="hint" id="situationCount" style="margin:6px 0 0;text-align:right;font-size:12px;">0 / 1,500자</p>
             </div>
           </div>
         </div>
 
-        <div class="checkbox-row">
-          <input type="checkbox" id="f-agree" required>
-          <label for="f-agree" id="agreeText">사주풀이 상담을 위해 남겨주신 개인정보(이름, 생년월일시)를 수집·이용하는 것에 동의합니다. 수집된 정보는 상담 목적 외에는 사용되지 않으며, 상담 완료 후 안전하게 폐기됩니다.</label>
+        <div class="consent-box" id="consentBox">
+          <p class="consent-box-title">약관 및 개인정보 동의</p>
+          <label class="consent-all" for="f-agree-all">
+            <input type="checkbox" id="f-agree-all">
+            <span>아래 항목에 모두 동의합니다 (필수 3개 + 선택 1개)</span>
+          </label>
+          <div class="consent-row">
+            <input type="checkbox" id="f-agree">
+            <label for="f-agree"><span class="tag-required">필수</span><span id="agreeText">개인정보 수집·이용에 동의합니다 (이름·생년월일시·연락처, 상담 및 결과 발송 목적, 목적 달성 후 30일 이내 파기)</span> <button type="button" class="legal-link-btn" data-legal-open="privacy">보기</button></label>
+          </div>
+          <div class="consent-row">
+            <input type="checkbox" id="f-agree-terms">
+            <label for="f-agree-terms"><span class="tag-required">필수</span><span>이용약관에 동의합니다 (서비스는 전통 명리학 기반 참고용 콘텐츠이며 의료·법률·금융 자문이 아닙니다)</span> <button type="button" class="legal-link-btn" data-legal-open="terms">보기</button></label>
+          </div>
+          <div class="consent-row">
+            <input type="checkbox" id="f-agree-refund">
+            <label for="f-agree-refund"><span class="tag-required">필수</span><span>환불 및 서비스 안내를 확인했습니다 (풀이·리포트 착수 후 또는 결과 제공 후에는 환불이 제한됩니다)</span> <button type="button" class="legal-link-btn" data-legal-open="refund">보기</button></label>
+          </div>
+          <div class="consent-row">
+            <input type="checkbox" id="f-agree-marketing">
+            <label for="f-agree-marketing"><span class="tag-optional">선택</span><span>혜택·이벤트 소식 받기 (광고성 정보 수신 동의, 미동의 시에도 서비스 이용에는 영향이 없습니다)</span></label>
+          </div>
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">사주풀이 신청하기</button>
-        <p class="form-foot-note" id="formFootNote">신청서는 결제나 회원가입 없이 진행됩니다</p>
+        <p class="form-foot-note" id="formFootNote">신청 후 카카오톡 또는 이메일로 가격·입금 방법을 안내드립니다 · 입금 확인 후 풀이 시작</p>
       </form>
 
       <div class="success-box" id="successBox">
@@ -646,7 +543,11 @@
     <div class="foot-logo">명운당 命運堂</div>
     <p id="footerNotice">본 페이지는 상담 신청 접수를 위한 안내 페이지입니다.</p>
     <p id="footBizInfo">상호 · 사업자등록번호 · 주소 등 실제 정보로 교체해주세요.</p>
+    <p class="foot-disclaimer">면책 문구 · 명운당의 모든 풀이와 웹툰은 전통 명리학(만세력)에 기반한 참고용 콘텐츠이며, 의료·법률·금융 등 전문적 자문을 대체할 수 없습니다. 중요한 결정은 전문가와 상담하시길 권합니다.</p>
     <div class="foot-links">
+      <button type="button" class="foot-link-btn" data-legal-open="terms">이용약관</button>
+      <button type="button" class="foot-link-btn" data-legal-open="privacy">개인정보 처리방침</button>
+      <button type="button" class="foot-link-btn" data-legal-open="refund">환불 및 서비스 안내</button>
       <a href="#" id="footKakaoLink" class="kakao-link" target="_blank" rel="noopener noreferrer" onclick="return guardKakaoLink(this)">카카오톡 상담하기</a>
       <a href="#admin" class="admin-link">관리자</a>
     </div>
@@ -704,12 +605,12 @@
 </div>
 
 <!-- ===== 날짜 선택 모달 ===== -->
-<div id="calendarOverlay" class="picker-overlay">
+<div id="calendarOverlay" class="picker-overlay" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
   <div class="picker-box">
-    <p class="picker-title">생년월일 선택</p>
+    <p class="picker-title" id="calendarTitle">생년월일 선택</p>
     <div class="picker-head">
-      <select id="calYear"></select>
-      <select id="calMonth"></select>
+      <select id="calYear" aria-label="연도"></select>
+      <select id="calMonth" aria-label="월"></select>
     </div>
     <div class="cal-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="cal-grid" id="calGrid"></div>
@@ -720,13 +621,13 @@
 </div>
 
 <!-- ===== 시간 선택 모달 ===== -->
-<div id="timeOverlay" class="picker-overlay">
+<div id="timeOverlay" class="picker-overlay" role="dialog" aria-modal="true" aria-labelledby="timeTitle">
   <div class="picker-box">
-    <p class="picker-title">태어난 시간 선택</p>
+    <p class="picker-title" id="timeTitle">태어난 시간 선택</p>
     <div class="picker-head" style="justify-content:center;align-items:center;">
-      <select id="timeHour"></select>
+      <select id="timeHour" aria-label="시"></select>
       <span style="color:var(--parchment-dim);font-size:13px;">시</span>
-      <select id="timeMinute"></select>
+      <select id="timeMinute" aria-label="분"></select>
       <span style="color:var(--parchment-dim);font-size:13px;">분</span>
     </div>
     <div class="picker-actions">
@@ -736,653 +637,118 @@
   </div>
 </div>
 
-<script>
-/* 관리자 비밀번호는 평문이 아니라 해시(SHA-256)로 저장되어 있어
-   코드를 열어봐도 실제 비밀번호를 알 수 없습니다.
-   비밀번호를 바꾸려면 브라우저 콘솔(F12)에서 아래처럼 실행한 뒤
-   나온 값을 ADMIN_PASSWORD_HASH 자리에 붙여넣으세요.
-   예) await sha256Hex('새비밀번호') */
-const ADMIN_PASSWORD_HASH = "5246272819cf9d3f50bdf7d03ac84ed65e5604ae8b4cd831e027813a258e03fc";
-async function sha256Hex(text){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-const STORAGE_KEY = "myeongundang_leads";
+<!-- ===== 약관 모달 (이용약관 / 개인정보 처리방침 / 환불 및 서비스 안내) ===== -->
+<div class="legal-overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legal-modal">
+    <div class="legal-head">
+      <div>
+        <p class="legal-head-kicker">MYEONGDANG · 약관 및 안내</p>
+        <h3 id="legalTitle">이용약관</h3>
+      </div>
+      <button type="button" class="legal-close" data-legal-close>닫기 ✕</button>
+    </div>
+    <div class="legal-tabs" role="tablist">
+      <button type="button" class="legal-tab active" data-legal-tab="terms" role="tab">이용약관</button>
+      <button type="button" class="legal-tab" data-legal-tab="privacy" role="tab">개인정보 처리방침</button>
+      <button type="button" class="legal-tab" data-legal-tab="refund" role="tab">환불 및 서비스 안내</button>
+    </div>
+    <div class="legal-body" id="legalBody">
 
-/* ---------- ambient stars ---------- */
-(function(){
-  const sky = document.getElementById('sky');
-  const count = 40;
-  for(let i=0;i<count;i++){
-    const s = document.createElement('div');
-    s.className = 'star';
-    const size = Math.random()*2 + 1;
-    s.style.width = size+'px';
-    s.style.height = size+'px';
-    s.style.left = Math.random()*100+'%';
-    s.style.top = Math.random()*70+'%';
-    s.style.animationDelay = (Math.random()*4)+'s';
-    sky.appendChild(s);
-  }
-})();
+      <div class="legal-content" data-legal-content="terms">
+        <span class="legal-focus"><b>핵심 요약</b> · 명운당은 전통 명리학(만세력)에 기반한 <b>참고용 콘텐츠</b>를 제공하며, 의료·법률·금융 자문을 대체하지 않습니다. 신청 후 입금이 확인되면 풀이를 시작합니다.</span>
+        <h4>제1조 (목적)</h4>
+        <p>본 약관은 명운당(이하 "회사")이 운영하는 웹사이트(이하 "서비스")에서 제공하는 사주·명리 기반 콘텐츠 및 상담·리포트 서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무를 규정합니다.</p>
+        <h4>제2조 (정의)</h4>
+        <p>① "서비스"란 전통 명리학(사주팔자·만세력)을 바탕으로 제공하는 무료·유료 콘텐츠(사주풀이, 재회·궁합 풀이, PDF 리포트 등)와 관련 안내를 말합니다. ② "이용자"란 서비스에 접속하여 신청서를 제출하거나 콘텐츠를 이용하는 자를 말합니다.</p>
+        <h4>제3조 (콘텐츠의 성격과 한계)</h4>
+        <p>① 서비스는 전통 명리학에 기반한 참고용 콘텐츠이며, 의료·법률·금융·투자 등에 관한 전문적 자문을 대체하지 않습니다. ② 풀이 결과는 이용자의 선택과 판단을 돕기 위한 참고 자료로, 미래의 결과나 특정 사실을 보장하지 않습니다. ③ 중요한 의사결정은 반드시 관련 전문가와 상담하시길 권합니다.</p>
+        <h4>제4조 (신청 및 서비스 제공)</h4>
+        <p>① 이용자는 신청서에 정확한 정보를 입력해야 하며, 입력 오류로 인한 결과 차이는 회사가 책임지지 않습니다. ② 회사는 신청 접수 후 카카오톡 또는 이메일로 가격·입금 방법을 안내하며, 입금이 확인된 후 서비스를 제공합니다. ③ 결과물은 원칙적으로 입금 확인 후 24시간 이내에 안내드리며, 20쪽 상세 리포트는 영업일 기준 최대 2일이 걸릴 수 있습니다.</p>
+        <h4>제5조 (이용자의 의무)</h4>
+        <p>이용자는 타인의 정보 도용, 허위 정보 입력, 서비스 운영 방해, 콘텐츠의 무단 복제·배포·판매를 하여서는 안 됩니다.</p>
+        <h4>제6조 (지적재산권)</h4>
+        <p>서비스 내 문구·디자인·웹툰 캐릭터·리포트의 저작권은 회사에 귀속되며, 이용자는 개인적 이용 외에 복제·배포·상업적으로 이용할 수 없습니다.</p>
+        <h4>제7조 (서비스의 변경·중단)</h4>
+        <p>회사는 운영상 필요에 따라 사전 고지 후 서비스 내용을 변경·중단할 수 있으며, 천재지변·통신 장애 등 불가항력으로 인한 지연에 대해서는 책임을 지지 않습니다.</p>
+        <h4>제8조 (책임의 제한)</h4>
+        <p>회사는 콘텐츠를 참고한 이용자의 결정과 그 결과에 대해 책임을 지지 않습니다. 다만 회사의 고의 또는 중과실로 인한 손해에 대해서는 관련 법령에 따릅니다.</p>
+        <h4>제9조 (분쟁 해결)</h4>
+        <p>본 약관은 대한민국 법령에 따라 해석되며, 서비스 이용과 관련한 분쟁은 회사 소재지 관할 법원을 제1심 관할 법원으로 합니다.</p>
+        <h4>부칙</h4>
+        <p>본 약관은 2026년 12월 25일부터 시행합니다. 문의: and31080@naver.com</p>
+      </div>
 
-/* ---------- scroll reveal ---------- */
-(function(){
-  const targets = document.querySelectorAll('.pillar, .reason-card, .step, .reunion-point');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach((entry, i)=>{
-      if(entry.isIntersecting){
-        setTimeout(()=>entry.target.classList.add('show'), i*90);
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold:0.2});
-  targets.forEach(t=>io.observe(t));
-})();
+      <div class="legal-content" data-legal-content="privacy" hidden>
+        <span class="legal-focus"><b>핵심 요약</b> · 이름·생년월일시·연락처(카카오톡 ID 또는 이메일 중 1개)를 <b>상담 및 결과 발송 목적</b>으로만 수집하며, 목적 달성 후 <b>30일 이내 파기</b>합니다.</span>
+        <h4>1. 수집하는 개인정보 항목 및 수집 방법</h4>
+        <ul>
+          <li><b>필수</b>: 이름, 성별, 생년월일(양력·음력), 출생시간(모를 경우 미수집), 연락처 정보(카카오톡 ID 또는 이메일 주소 중 1개 이상), 관심 상담 항목, 약관 동의 여부</li>
+          <li><b>선택</b>: 상대방 성별·생년월일, 헤어진 시기, 상황 설명, 광고성 정보 수신 동의 여부</li>
+          <li><b>수집 방법</b>: 홈페이지 신청서 입력, 카카오톡·이메일 상담 과정</li>
+        </ul>
+        <h4>2. 수집 및 이용 목적</h4>
+        <p>만세력·사주·궁합 풀이 및 PDF 리포트 제작·발송, 신청 내역 확인 및 상담 응대, (선택 동의 시) 혜택·소식 안내</p>
+        <h4>3. 보유 및 이용 기간</h4>
+        <p>서비스 제공 완료 후 30일 이내에 파기합니다. 단, 관계 법령에 따라 계약 또는 청약철회 등에 관한 기록은 5년, 대금 결제 및 재화 등의 공급에 관한 기록은 5년, 소비자 불만 또는 분쟁 처리에 관한 기록은 3년간 보관합니다(전자상거래 등에서의 소비자보호에 관한 법률 제6조).</p>
+        <h4>4. 제3자 제공</h4>
+        <p>회사는 이용자의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다. 다만 이용자가 사전에 동의한 경우 또는 법령에 의해 요구되는 경우에 한합니다.</p>
+        <h4>5. 개인정보 처리 위탁 및 국외 이전</h4>
+        <ul>
+          <li>신청서 저장을 위해 Google LLC의 Firebase Firestore(국외 서버)에 데이터를 저장하고, 이메일 알림 전송을 위해 Formspree를 이용합니다.</li>
+          <li>이전 목적: 신청 접수 저장 및 알림 전송 · 보유 기간: 위탁 계약 종료 또는 처리 목적 달성 시까지</li>
+        </ul>
+        <h4>6. 정보주체의 권리</h4>
+        <p>이용자는 언제든지 자신의 개인정보에 대한 열람·정정·삭제·처리정지를 요구할 수 있으며, 이메일(and31080@naver.com)로 요청하시면 지체 없이 조치하겠습니다.</p>
+        <h4>7. 파기 절차 및 방법</h4>
+        <p>보유 기간이 지나거나 처리 목적이 달성되면 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄합니다.</p>
+        <h4>8. 안전성 확보 조치</h4>
+        <p>관리자 접근 권한 최소화, 관리자 비밀번호 관리, 전송 구간 암호화(HTTPS), 접속 기록 관리</p>
+        <h4>9. 개인정보 보호책임자</h4>
+        <p>명운당 운영자 · 이메일: and31080@naver.com</p>
+        <h4>10. 고지 의무</h4>
+        <p>본 방침의 내용이 변경될 경우 시행 전 홈페이지를 통해 공지합니다.</p>
+        <p style="margin-top:14px;">시행일: 2026년 12월 25일</p>
+      </div>
 
-/* ---------- 재회 영상: 모바일에서 재생 버튼 깜빡임 없이 바로 재생 ----------
-   영상이 실제로 재생을 시작(playing)하기 전까지는 투명하게 감춰두고,
-   재생이 시작되는 순간에만 살며시 나타나도록 해서
-   로딩 중 잠깐 보이는 재생 버튼이 눈에 띄지 않게 합니다. */
-(function(){
-  const vid = document.getElementById('reunionVideo');
-  if(!vid) return;
-  function markPlaying(){ vid.classList.add('is-playing'); }
-  vid.addEventListener('playing', markPlaying);
-  if(!vid.paused && vid.readyState > 2){ markPlaying(); }
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        const p = vid.play();
-        if(p && typeof p.catch === 'function'){
-          p.catch(()=>{ /* 자동재생이 막히면 화면을 탭할 때 재생됩니다 */ });
-        }
-      }
-    });
-  }, {threshold:0.2});
-  io.observe(vid);
-})();
+      <div class="legal-content" data-legal-content="refund" hidden>
+        <span class="legal-focus"><b>핵심 요약</b> · 풀이 착수 전에는 <b>전액 환불</b>, 착수 후에는 진행 정도에 따라 일부 환불, <b>결과물 제공 후에는 단순 변심 환불이 제한</b>됩니다.</span>
+        <h4>서비스 내용</h4>
+        <ul>
+          <li>기본 사주풀이: 만세력 사주 원국표, 오행 분석, 5대 분야 핵심 풀이</li>
+          <li>재회·궁합 심층 풀이: 2인 사주 비교, 천간·지지 합충 분석, 재회 가능성·골든타임</li>
+          <li>20p 상세 사주·재회 리포트: 20쪽 분량 PDF를 이메일로 발송</li>
+        </ul>
+        <h4>제공 방식 및 기간</h4>
+        <p>① 신청서 접수 → ② 카카오톡·이메일로 가격 및 입금 방법 안내 → ③ 입금 확인 후 풀이 착수 → ④ 결과 전달. 일반 풀이는 입금 확인 후 24시간 이내, 20쪽 PDF 리포트는 영업일 기준 최대 2일 이내에 이메일로 발송합니다.</p>
+        <h4>가격 안내</h4>
+        <p>상품별 금액은 신청 후 카카오톡 또는 이메일로 안내드립니다. 홈페이지에 표시된 금액이 없는 상품은 상담 후 금액이 결정되며, 안내된 금액에 동의하신 경우에만 결제가 진행됩니다.</p>
+        <h4>환불 규정</h4>
+        <ul>
+          <li>① <b>풀이 착수 전</b>(입금 후 24시간 이내이면서 아직 작성에 착수하지 않은 경우): 전액 환불</li>
+          <li>② <b>풀이·리포트 작성 착수 후</b>: 디지털 콘텐츠의 특성상 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라 청약철회가 제한될 수 있으며, 진행 정도에 따라 환불 금액이 달라집니다. (신청 시 이 내용을 확인·동의합니다.)</li>
+          <li>③ <b>결과물 제공 완료 후</b>: 단순 변심에 의한 환불은 불가합니다.</li>
+          <li>④ 다만 결과물에 중대한 하자(발송 누락, 잘못된 생년월일 반영 등)가 있는 경우 재작성 또는 전액 환불해 드립니다.</li>
+        </ul>
+        <h4>환불 요청 방법</h4>
+        <p>이메일(and31080@naver.com) 또는 카카오톡 상담으로 성함과 신청일을 알려주시면 영업일 기준 3일 이내에 처리해 드립니다.</p>
+        <h4>유의사항</h4>
+        <ul>
+          <li>신청서의 생년월일·출생시간 오기로 인한 결과 차이는 착수 전 정정을 권하며, 착수 후 확인된 경우 무상 재작성 1회를 지원합니다.</li>
+          <li>출생시간을 모르시는 경우 시주를 제외하고 풀이합니다.</li>
+          <li>모든 풀이 결과는 전통 명리학 기반 참고용 콘텐츠로, 의료·법률·금융 자문을 대체하지 않습니다.</li>
+        </ul>
+        <p style="margin-top:14px;">시행일: 2026년 12월 25일</p>
+      </div>
 
-/* ---------- date/time picker: 날짜·시간 선택 모달 ---------- */
-const CURRENT_YEAR = new Date().getFullYear();
-let calendarTarget = null; // { hiddenId, displayId }
-let calSelectedYear, calSelectedMonth, calSelectedDay;
+    </div>
+    <div class="legal-foot">
+      <button type="button" data-legal-close>확인했습니다</button>
+    </div>
+  </div>
+</div>
 
-function initPickerSelects(){
-  const yearSel = document.getElementById('calYear');
-  for(let y = CURRENT_YEAR; y >= CURRENT_YEAR - 100; y--){
-    const opt = document.createElement('option');
-    opt.value = y; opt.textContent = y + '년';
-    yearSel.appendChild(opt);
-  }
-  const monthSel = document.getElementById('calMonth');
-  for(let m = 1; m <= 12; m++){
-    const opt = document.createElement('option');
-    opt.value = m; opt.textContent = m + '월';
-    monthSel.appendChild(opt);
-  }
-  const hourSel = document.getElementById('timeHour');
-  for(let h = 0; h <= 23; h++){
-    const opt = document.createElement('option');
-    opt.value = h; opt.textContent = String(h).padStart(2,'0');
-    hourSel.appendChild(opt);
-  }
-  const minSel = document.getElementById('timeMinute');
-  for(let mm = 0; mm <= 59; mm++){
-    const opt = document.createElement('option');
-    opt.value = mm; opt.textContent = String(mm).padStart(2,'0');
-    minSel.appendChild(opt);
-  }
-  yearSel.addEventListener('change', ()=>{ calSelectedYear = parseInt(yearSel.value); renderCalGrid(); });
-  monthSel.addEventListener('change', ()=>{ calSelectedMonth = parseInt(monthSel.value); renderCalGrid(); });
-}
-
-function openCalendar(hiddenId, displayId){
-  calendarTarget = { hiddenId, displayId };
-  const existing = document.getElementById(hiddenId).value;
-  const base = existing ? new Date(existing) : new Date(CURRENT_YEAR - 30, 0, 1);
-  calSelectedYear = existing ? base.getFullYear() : CURRENT_YEAR - 30;
-  calSelectedMonth = existing ? base.getMonth() + 1 : 1;
-  calSelectedDay = existing ? base.getDate() : null;
-  document.getElementById('calYear').value = calSelectedYear;
-  document.getElementById('calMonth').value = calSelectedMonth;
-  renderCalGrid();
-  document.getElementById('calendarOverlay').style.display = 'flex';
-}
-function closeCalendar(){
-  document.getElementById('calendarOverlay').style.display = 'none';
-  calendarTarget = null;
-}
-function renderCalGrid(){
-  const grid = document.getElementById('calGrid');
-  grid.innerHTML = '';
-  const firstDay = new Date(calSelectedYear, calSelectedMonth - 1, 1).getDay();
-  const daysInMonth = new Date(calSelectedYear, calSelectedMonth, 0).getDate();
-  for(let i = 0; i < firstDay; i++){
-    const empty = document.createElement('div');
-    empty.className = 'cal-day empty';
-    grid.appendChild(empty);
-  }
-  for(let d = 1; d <= daysInMonth; d++){
-    const btn = document.createElement('div');
-    btn.className = 'cal-day' + (d === calSelectedDay ? ' selected' : '');
-    btn.textContent = d;
-    btn.onclick = ()=> selectCalDay(d);
-    grid.appendChild(btn);
-  }
-}
-function selectCalDay(d){
-  calSelectedDay = d;
-  const mm = String(calSelectedMonth).padStart(2,'0');
-  const dd = String(d).padStart(2,'0');
-  const isoValue = `${calSelectedYear}-${mm}-${dd}`;
-  document.getElementById(calendarTarget.hiddenId).value = isoValue;
-  const displayEl = document.getElementById(calendarTarget.displayId);
-  displayEl.textContent = `${calSelectedYear}년 ${calSelectedMonth}월 ${d}일`;
-  displayEl.classList.remove('picker-placeholder');
-  closeCalendar();
-}
-
-let timeConfirmTargetHidden = 'f-time', timeConfirmTargetDisplay = 'timeDisplay';
-function openTimeModal(){
-  const existing = document.getElementById(timeConfirmTargetHidden).value;
-  const [h, m] = existing ? existing.split(':').map(Number) : [12, 0];
-  document.getElementById('timeHour').value = h;
-  document.getElementById('timeMinute').value = m;
-  document.getElementById('timeOverlay').style.display = 'flex';
-}
-function closeTimeModal(){
-  document.getElementById('timeOverlay').style.display = 'none';
-}
-function confirmTime(){
-  const h = document.getElementById('timeHour').value.padStart(2,'0');
-  const m = document.getElementById('timeMinute').value.padStart(2,'0');
-  document.getElementById(timeConfirmTargetHidden).value = `${h}:${m}`;
-  const displayEl = document.getElementById(timeConfirmTargetDisplay);
-  displayEl.textContent = `${h}시 ${m}분`;
-  displayEl.classList.remove('picker-placeholder');
-  closeTimeModal();
-}
-
-initPickerSelects();
-document.getElementById('birthTrigger').addEventListener('click', ()=> openCalendar('f-birth','birthDisplay'));
-document.getElementById('exBirthTrigger').addEventListener('click', ()=> openCalendar('f-ex-birth','exBirthDisplay'));
-document.getElementById('timeTrigger').addEventListener('click', openTimeModal);
-
-/* ---------- time-unknown toggle ---------- */
-const timeUnknown = document.getElementById('f-time-unknown');
-const timeTrigger = document.getElementById('timeTrigger');
-timeUnknown.addEventListener('change', ()=>{
-  if(timeUnknown.checked){
-    timeTrigger.classList.add('disabled');
-    document.getElementById('f-time').value = '';
-    const d = document.getElementById('timeDisplay');
-    d.textContent = '시간을 선택해주세요';
-    d.classList.add('picker-placeholder');
-  } else {
-    timeTrigger.classList.remove('disabled');
-  }
-});
-
-/* ---------- 이름: 한글만 입력 허용 ---------- */
-const nameInput = document.getElementById('f-name');
-nameInput.addEventListener('input', ()=>{
-  nameInput.value = nameInput.value.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣ\s]/g, '');
-});
-
-/* ---------- 관심 상담 항목 → 재회운 선택 시 상세 필드 노출 ---------- */
-const interestReunion = document.getElementById('int-reunion');
-const reunionFields = document.getElementById('reunionFields');
-const situationInput = document.getElementById('f-situation');
-const situationCount = document.getElementById('situationCount');
-if(situationInput && situationCount){
-  situationInput.addEventListener('input', ()=>{
-    situationCount.textContent = situationInput.value.length + ' / 1,500자';
-  });
-}
-
-interestReunion.addEventListener('change', ()=>{
-  reunionFields.style.display = interestReunion.checked ? 'block' : 'none';
-});
-
-/* ---------- 이메일 알림 설정 ----------
-   Formspree 연동 완료 — 신청서가 접수될 때마다 and31080@naver.com 으로 메일이 전송됩니다.
-   주소를 바꾸고 싶으면 FORMSPREE_ENDPOINT 값을 새로 발급받은 주소로 교체하세요. */
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mvkokrjv";
-const NOTIFY_EMAIL = "and31080@naver.com";
-
-/* ---------- form submit ---------- */
-const leadForm = document.getElementById('leadForm');
-leadForm.addEventListener('submit', async function(e){
-  e.preventDefault();
-
-  const nameVal = nameInput.value.trim();
-  if(!/^[가-힣]{2,}$/.test(nameVal.replace(/\s/g,''))){
-    alert('이름은 한글로만 입력해주세요 (영어, 숫자 사용 불가)');
-    nameInput.focus();
-    return;
-  }
-
-  const interests = Array.from(document.querySelectorAll('input[name=interest]:checked')).map(i=>i.value);
-  if(interests.length === 0){
-    alert('받고 싶은 상담을 하나 이상 선택해주세요');
-    return;
-  }
-
- if(!document.getElementById('f-birth').value){
-  alert('생년월일을 선택해주세요');
-  return;
-}
-
-const kakaoVal = document.getElementById('f-kakao').value.trim();
-const emailVal = document.getElementById('f-email').value.trim();
-
-if(!kakaoVal || !emailVal){
-  alert('카카오톡 ID와 이메일을 모두 입력해주세요.');
-
-  if(!kakaoVal){
-    document.getElementById('f-kakao').focus();
-  }else{
-    document.getElementById('f-email').focus();
-  }
-
-  return;
-}
-
-const submitBtn = leadForm.querySelector('.submit-btn');
-  if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '접수 중...'; }
-
-  const lead = {
-    submittedAt: new Date().toLocaleString('ko-KR'),
-    name: nameVal,
-    gender: (document.querySelector('input[name=gender]:checked')||{}).value || '',
-    calendar: (document.querySelector('input[name=calendar]:checked')||{}).value || '',
-    birth: document.getElementById('f-birth').value,
-    time: timeUnknown.checked ? '모름' : (document.getElementById('f-time').value || '미입력'),
-    kakao: document.getElementById('f-kakao').value.trim(),
-    email: document.getElementById('f-email').value.trim(),
-    interests: interests,
-    reunionWish: interestReunion.checked,
-    exGender: interestReunion.checked ? ((document.querySelector('input[name=exGender]:checked')||{}).value || '') : '',
-    exBirth: interestReunion.checked ? document.getElementById('f-ex-birth').value : '',
-    breakup: interestReunion.checked ? document.getElementById('f-breakup').value.trim() : '',
-    situation: interestReunion.checked ? document.getElementById('f-situation').value.trim() : ''
-  };
-
-  try{
-    await window.__leadsDB.addLead(lead);
-  }catch(err){
-    console.error('Firestore 저장 실패:', err);
-    alert('신청서 저장 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.');
-    if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = '사주풀이 신청하기'; }
-    return;
-  }
-
-  /* 설정을 마치면 신청서가 접수될 때마다 NOTIFY_EMAIL로 메일이 발송됩니다 */
-  if(FORMSPREE_ENDPOINT.indexOf('YOUR_FORM_ID') === -1){
-    fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: {'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify({ ...lead, interests: interests.join(', '), _to: NOTIFY_EMAIL })
-    }).catch(err=>console.error('메일 전송 실패:', err));
-  }
-
-  leadForm.style.display = 'none';
-  document.getElementById('successBox').style.display = 'block';
-});
-
-/* ---------- 카카오톡 링크 ----------
-   관리자 모드에서 링크를 등록하기 전까지는 클릭해도 이동하지 않고
-   안내만 띄웁니다. */
-function guardKakaoLink(el){
-  const href = el.getAttribute('href');
-  if(!href || href === '#'){
-    alert('아직 카카오톡 링크가 등록되지 않았습니다. 관리자 모드 > 홈페이지 문구 관리 > 푸터에서 등록해주세요.');
-    return false;
-  }
-  return true;
-}
-
-/* ---------- admin ---------- */
-function openAdminGate(){
-  document.getElementById('adminOverlay').style.display = 'flex';
-}
-async function checkAdminPw(){
-  const val = document.getElementById('adminPw').value;
-  const hash = await sha256Hex(val);
-  if(hash === ADMIN_PASSWORD_HASH){
-    document.getElementById('adminOverlay').style.display = 'none';
-    document.getElementById('adminPanel').style.display = 'block';
-    switchAdminTab('leads');
-    renderAdminTable();
-    loadSiteSettingsForm();
-  } else {
-    alert('비밀번호가 올바르지 않습니다');
-  }
-}
-function switchAdminTab(tab){
-  const isLeads = tab === 'leads';
-  document.getElementById('tabLeadsBtn').classList.toggle('active', isLeads);
-  document.getElementById('tabSettingsBtn').classList.toggle('active', !isLeads);
-  document.getElementById('adminTabLeads').style.display = isLeads ? 'block' : 'none';
-  document.getElementById('adminTabSettings').style.display = isLeads ? 'none' : 'block';
-  document.getElementById('leadsActions').style.display = isLeads ? 'flex' : 'none';
-  document.getElementById('settingsActions').style.display = isLeads ? 'none' : 'flex';
-  document.getElementById('adminPanelTitle').textContent = isLeads ? '사주풀이 신청 내역' : '홈페이지 문구 관리';
-}
-/* ---------- 홈페이지 문구 전체 관리 ----------
-   페이지에 보이는 문구들을 섹션별로 묶어 관리자 화면에서 한 번에
-   수정할 수 있도록 합니다. 각 항목은 실제 화면 요소의 id를 가리키며,
-   저장하면 Firestore(settings/site)에 저장되고 화면에도 바로 반영됩니다. */
-function escapeHTML(str){
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-const TEXT_FIELDS = [
-  { group:'상단 메뉴', fields:[
-    { key:'navCtaBtn', id:'navCtaBtn', label:'상단 우측 버튼 문구' }
-  ]},
-  { group:'메인 화면 (히어로)', fields:[
-    { key:'heroEyebrow', id:'heroEyebrow', label:'상단 작은 라벨' },
-    { key:'heroTitle', id:'heroTitle', label:'메인 제목 (Enter로 줄바꿈, 마지막 줄은 금색으로 강조됩니다)', hasBr:true, accentLastLine:true, rows:3 },
-    { key:'heroSub', id:'heroSub', label:'제목 아래 설명 문구', rows:2 },
-    { key:'heroBtn', id:'heroBtn', label:'신청 버튼 문구' },
-    { key:'heroNote', id:'heroNote', label:'버튼 아래 작은 안내 문구' },
-    { key:'chartLabel', id:'chartLabel', label:'사주 예시 상단 라벨' },
-    { key:'chartCaption', id:'chartCaption', label:'사주 예시 하단 설명' }
-  ]},
-  { group:'재회운 특화 상담', fields:[
-    { key:'reunionEyebrow', id:'reunionEyebrow', label:'상단 라벨' },
-    { key:'reunionTitle', id:'reunionTitle', label:'제목 (Enter로 줄바꿈)', hasBr:true, rows:2 },
-    { key:'reunionDesc', id:'reunionDesc', label:'설명 문구', rows:3 },
-    { key:'reunionP1Title', id:'reunionP1Title', label:'포인트 01 제목' },
-    { key:'reunionP1Desc', id:'reunionP1Desc', label:'포인트 01 설명', rows:2 },
-    { key:'reunionP2Title', id:'reunionP2Title', label:'포인트 02 제목' },
-    { key:'reunionP2Desc', id:'reunionP2Desc', label:'포인트 02 설명', rows:2 },
-    { key:'reunionP3Title', id:'reunionP3Title', label:'포인트 03 제목' },
-    { key:'reunionP3Desc', id:'reunionP3Desc', label:'포인트 03 설명', rows:2 },
-    { key:'reunionNote', id:'reunionNote', label:'하단 안내 문구', rows:2 }
-  ]},
-  { group:'왜 사주를 봐야 할까요', fields:[
-    { key:'reasonsTitle', id:'reasonsTitle', label:'섹션 제목' },
-    { key:'reasonsDesc', id:'reasonsDesc', label:'섹션 설명' },
-    { key:'reason1Title', id:'reason1Title', label:'카드 1 제목' },
-    { key:'reason1Desc', id:'reason1Desc', label:'카드 1 설명', rows:2 },
-    { key:'reason2Title', id:'reason2Title', label:'카드 2 제목' },
-    { key:'reason2Desc', id:'reason2Desc', label:'카드 2 설명', rows:2 },
-    { key:'reason3Title', id:'reason3Title', label:'카드 3 제목' },
-    { key:'reason3Desc', id:'reason3Desc', label:'카드 3 설명', rows:2 }
-  ]},
-  { group:'신청부터 상담까지', fields:[
-    { key:'processEyebrow', id:'processEyebrow', label:'상단 라벨' },
-    { key:'processTitle', id:'processTitle', label:'섹션 제목' },
-    { key:'step1Title', id:'step1Title', label:'단계 1 제목' },
-    { key:'step1Desc', id:'step1Desc', label:'단계 1 설명', rows:2 },
-    { key:'step2Title', id:'step2Title', label:'단계 2 제목' },
-    { key:'step2Desc', id:'step2Desc', label:'단계 2 설명', rows:2 },
-    { key:'step3Title', id:'step3Title', label:'단계 3 제목' },
-    { key:'step3Desc', id:'step3Desc', label:'단계 3 설명', rows:2 }
-  ]},
-  { group:'신청서 영역', fields:[
-    { key:'formEyebrow', id:'formEyebrow', label:'상단 라벨' },
-    { key:'formTitle', id:'formTitle', label:'섹션 제목' },
-    { key:'formDesc', id:'formDesc', label:'섹션 설명' },
-    { key:'agreeText', id:'agreeText', label:'개인정보 수집·이용 동의 문구', rows:3 },
-    { key:'submitBtn', id:'submitBtn', label:'제출 버튼 문구' },
-    { key:'formFootNote', id:'formFootNote', label:'제출 버튼 아래 안내 문구' }
-  ]},
-  { group:'신청 완료 안내', fields:[
-    { key:'successTitle', id:'successTitle', label:'완료 제목' },
-    { key:'successDesc', id:'successDesc', label:'완료 설명 (Enter로 줄바꿈)', hasBr:true, rows:2 }
-  ]},
-  { group:'푸터', fields:[
-    { key:'footerNotice', id:'footerNotice', label:'상단 안내 문구' },
-    { key:'footBizInfo', id:'footBizInfo', label:'사업자 정보 문구', rows:3 },
-    { key:'kakaoLink', type:'url', targets:['footKakaoLink','kakaoFloatBtn'], label:'카카오톡 링크 (채널/오픈채팅 URL, 우측 하단 버튼과 푸터 링크에 함께 적용됩니다)' }
-  ]}
-];
-
-function getFieldCurrentText(field){
-  if(field.type === 'url'){
-    const el = document.getElementById(field.targets[0]);
-    const href = el ? el.getAttribute('href') : '';
-    return (!href || href === '#') ? '' : href;
-  }
-  const el = document.getElementById(field.id);
-  if(!el) return '';
-  if(field.hasBr) return el.innerText.trim();
-  return (el.tagName === 'INPUT' ? el.value : el.textContent).trim();
-}
-
-function setFieldText(field, value){
-  if(field.type === 'url'){
-    field.targets.forEach(id=>{
-      const el = document.getElementById(id);
-      if(el) el.setAttribute('href', value);
-    });
-    return;
-  }
-  const el = document.getElementById(field.id);
-  if(!el) return;
-  if(field.hasBr){
-    const lines = value.split('\n');
-    if(field.accentLastLine){
-      const last = lines.pop();
-      const head = lines.map(escapeHTML).join('<br>');
-      el.innerHTML = (head ? head + '<br>' : '') + '<span class="accent">' + escapeHTML(last) + '</span>';
-    } else {
-      el.innerHTML = lines.map(escapeHTML).join('<br>');
-    }
-  } else if(el.tagName === 'INPUT'){
-    el.value = value;
-  } else {
-    el.textContent = value;
-  }
-}
-
-/* 예전 버전에서는 사업자 정보 문구를 bizInfo 라는 키로 저장했습니다.
-   이미 저장해두신 내용이 있다면 새 구조(footBizInfo)에서도 이어서 보이도록 합니다. */
-function normalizeLegacySettings(settings){
-  settings = settings || {};
-  if((settings.footBizInfo == null || settings.footBizInfo === '') && settings.bizInfo){
-    settings.footBizInfo = settings.bizInfo;
-  }
-  return settings;
-}
-
-function applySiteSettings(settings){
-  if(!settings) return;
-  settings = normalizeLegacySettings(settings);
-  TEXT_FIELDS.forEach(grp=>{
-    grp.fields.forEach(field=>{
-      if(settings[field.key] != null && settings[field.key] !== ''){
-        setFieldText(field, settings[field.key]);
-      }
-    });
-  });
-}
-
-function renderSettingsForm(currentSettings){
-  currentSettings = normalizeLegacySettings(currentSettings);
-  const wrap = document.getElementById('settingsFieldsWrap');
-  if(!wrap) return;
-  wrap.innerHTML = '';
-  TEXT_FIELDS.forEach((grp, gi)=>{
-    const details = document.createElement('details');
-    details.className = 'settings-group';
-    if(gi === 0) details.open = true;
-    const summary = document.createElement('summary');
-    summary.textContent = grp.group;
-    details.appendChild(summary);
-    const body = document.createElement('div');
-    body.className = 'settings-body';
-    grp.fields.forEach(field=>{
-      const fieldWrap = document.createElement('div');
-      fieldWrap.className = 'settings-field';
-      const label = document.createElement('label');
-      label.setAttribute('for', 'setting-'+field.key);
-      label.textContent = field.label;
-      fieldWrap.appendChild(label);
-      const value = (currentSettings[field.key] != null) ? currentSettings[field.key] : getFieldCurrentText(field);
-      let input;
-      if(field.rows){
-        input = document.createElement('textarea');
-        input.rows = field.rows;
-      } else {
-        input = document.createElement('input');
-        input.type = 'text';
-      }
-      input.id = 'setting-'+field.key;
-      input.value = value;
-      fieldWrap.appendChild(input);
-      body.appendChild(fieldWrap);
-    });
-    details.appendChild(body);
-    wrap.appendChild(details);
-  });
-}
-
-async function loadSiteSettingsForm(){
-  const wrap = document.getElementById('settingsFieldsWrap');
-  if(wrap) wrap.innerHTML = '<div class="empty-state">불러오는 중...</div>';
-  try{
-    const settings = await window.__siteSettings.get();
-    renderSettingsForm(settings);
-  }catch(err){
-    console.error('설정 불러오기 실패:', err);
-    renderSettingsForm({});
-  }
-}
-
-async function saveSiteSettings(){
-  const data = {};
-  TEXT_FIELDS.forEach(grp=>{
-    grp.fields.forEach(field=>{
-      const input = document.getElementById('setting-'+field.key);
-      if(input) data[field.key] = input.value;
-    });
-  });
-  try{
-    await window.__siteSettings.save(data);
-    applySiteSettings(data);
-    alert('저장되었습니다');
-  }catch(err){
-    console.error('설정 저장 실패:', err);
-    alert('저장 중 문제가 발생했습니다.');
-  }
-}
-function closeAdmin(){
-  document.getElementById('adminPanel').style.display = 'none';
-  location.hash = '';
-}
-async function getLeads(){
-  return await window.__leadsDB.getLeads();
-}
-async function renderAdminTable(){
-  const wrap = document.getElementById('adminTableWrap');
-  wrap.innerHTML = '<div class="empty-state">불러오는 중...</div>';
-  let leads;
-  try{
-    leads = await getLeads();
-  }catch(err){
-    console.error('Firestore 조회 실패:', err);
-    const reason = (err && err.code) ? err.code : (err && err.message) || '알 수 없는 오류';
-    wrap.innerHTML = `<div class="empty-state">목록을 불러오지 못했습니다.<br>(${reason})<br>Firestore 콘솔에서 leads 컬렉션 읽기 권한을 확인해주세요.</div>`;
-    return;
-  }
-  if(leads.length === 0){
-    wrap.innerHTML = '<div class="empty-state">아직 접수된 신청서가 없습니다</div>';
-    return;
-  }
-  let html = '<table><thead><tr><th>신청일시</th><th>이름</th><th>성별</th><th>양/음력</th><th>생년월일</th><th>시간</th><th>카카오톡</th><th>이메일</th><th>관심 상담</th><th>상대방 성별</th><th>상대방 생년월일</th><th>헤어진 시기</th><th>상황 설명</th><th></th></tr></thead><tbody>';
-  leads.forEach(l=>{
-    html += `<tr>
-      <td>${l.submittedAt}</td>
-      <td>${l.name}</td>
-      <td>${l.gender}</td>
-      <td>${l.calendar}</td>
-      <td>${l.birth}</td>
-      <td>${l.time}</td>
-      <td>${l.kakao || '-'}</td>
-      <td>${l.email || '-'}</td>
-      <td>${(l.interests && l.interests.join(', ')) || '-'}</td>
-      <td>${l.exGender || '-'}</td>
-      <td>${l.exBirth || '-'}</td>
-      <td>${l.breakup || '-'}</td>
-      <td>${l.situation || '-'}</td>
-      <td class="del" onclick="deleteLead('${l.id}')">삭제</td>
-    </tr>`;
-  });
-  html += '</tbody></table>';
-  wrap.innerHTML = html;
-}
-async function deleteLead(id){
-  try{
-    await window.__leadsDB.deleteLead(id);
-  }catch(err){
-    console.error('삭제 실패:', err);
-    alert('삭제 중 문제가 발생했습니다.');
-    return;
-  }
-  renderAdminTable();
-}
-async function clearAll(){
-  if(confirm('모든 신청 내역을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')){
-    try{
-      await window.__leadsDB.clearAll();
-    }catch(err){
-      console.error('전체 삭제 실패:', err);
-      alert('삭제 중 문제가 발생했습니다.');
-      return;
-    }
-    renderAdminTable();
-  }
-}
-async function exportCSV(){
-  let leads;
-  try{
-    leads = await getLeads();
-  }catch(err){
-    console.error('Firestore 조회 실패:', err);
-    alert('목록을 불러오지 못했습니다.');
-    return;
-  }
-  if(leads.length === 0){ alert('다운로드할 데이터가 없습니다'); return; }
-  const headers = ['신청일시','이름','성별','양음력','생년월일','시간','카카오톡','이메일','관심상담','상대방성별','상대방생년월일','헤어진시기','상황설명'];
-  const csvField = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
-  const rows = leads.map(l=>[l.submittedAt,l.name,l.gender,l.calendar,l.birth,l.time,l.kakao,l.email||'',(l.interests||[]).join('/'),l.exGender||'',l.exBirth||'',l.breakup||'',l.situation||''].map(csvField).join(','));
-  const csv = '\uFEFF' + [headers.map(csvField).join(','), ...rows].join('\n');
-  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = '명운당_신청내역.csv';
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-/* route #admin */
-function checkHash(){
-  if(location.hash === '#admin'){
-    if(document.getElementById('adminPanel').style.display === 'block') return;
-    openAdminGate();
-  }
-}
-window.addEventListener('hashchange', checkHash);
-checkHash();
-
-/* ---------- 방문자 화면에 저장된 홈페이지 문구 전체 반영 ---------- */
-window.addEventListener('DOMContentLoaded', async ()=>{
-  try{
-    const settings = await window.__siteSettings.get();
-    applySiteSettings(settings);
-  }catch(err){
-    console.error('사이트 설정 불러오기 실패:', err);
-  }
-});
-</script>
-
+<script src="js/manseoryeok.js" defer></script>
+<script src="js/webtoon.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
