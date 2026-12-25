@@ -218,6 +218,7 @@
     const time = tUnknown ? '' : $('e-time').value;
     if (!tUnknown && !time) { showError(errEl, '태어난 시간을 선택하시거나, 모르시면 <b>"시간 모름"</b>에 체크해주세요.'); return; }
 
+    const userName = ($('e-name') ? $('e-name').value.trim() : '');
     const exBirth = $('e-ex-birth').value;
     const exGenderSel = (document.querySelector('input[name="e-ex-gender"]:checked') || {}).value || '';
     const exGender = exGenderSel || (g === '남자' ? '여자' : '남자');
@@ -234,7 +235,7 @@
       return;
     }
     const golden = M.goldenTimes(selfSum, otherSum, new Date());
-    checkResult = { self: selfSum, other: otherSum, compat: compat, golden: golden, inputs: { gender: g, calendar: cal, birth: birth, time: time, hourUnknown: tUnknown, exBirth: exBirth, exGender: exGender } };
+    checkResult = { self: selfSum, other: otherSum, compat: compat, golden: golden, inputs: { name: userName, gender: g, calendar: cal, birth: birth, time: time, hourUnknown: tUnknown, exBirth: exBirth, exGender: exGender } };
 
     const msResult = $('msResult');
     $('msChartMount').innerHTML = WB.renderChartCard(selfSum, otherSum, compat);
@@ -259,6 +260,7 @@
   function prefillFromCheck() {
     if (!checkResult || !checkResult.inputs) return;
     const inp = checkResult.inputs;
+    if (inp.name && $('f-name') && !$('f-name').value.trim()) $('f-name').value = inp.name;
     if (inp.gender) setRadioByValue('gender', inp.gender);
     if (inp.calendar) setRadioByValue('calendar', inp.calendar);
     if (inp.birth) {

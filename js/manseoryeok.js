@@ -510,8 +510,8 @@
       const r1 = branchRelation(mo.branch, sDay.branch);
       if (r1) {
         score += r1.score * (selfWeight(otherSum));
-        if (r1.score >= 10) reasons.push('월지 ' + bKo(mo.branch) + bJosa(mo.branch, ['이', '가']) + ' 네 일지 ' + bKo(sDay.branch) + '와 ' + r1.label + '을 이뤄');
-        else if (r1.score <= -8) reasons.push('월지 ' + bKo(mo.branch) + '이 네 일지와 ' + r1.label + '로 부딪혀');
+        if (r1.score >= 10) reasons.push('월지 ' + bKo(mo.branch) + bJosa(mo.branch, ['이', '가']) + ' 당신 일지 ' + bKo(sDay.branch) + '와 ' + r1.label + '을 이뤄');
+        else if (r1.score <= -8) reasons.push('월지 ' + bKo(mo.branch) + '이 당신 일지와 ' + r1.label + '로 부딪혀');
       }
       // 월간 - 내 일간
       const sr1 = STEM_MATRIX[mo.stem][sDay.stem];

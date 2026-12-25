@@ -280,30 +280,30 @@
      3) 해석 텍스트 데이터
      ------------------------------------------------------------------ */
   const DAY_STEM_INFO = [
-    { line: '네 일간은 甲(갑목) — 하늘로 곧게 뻗은 큰 나무야. 자존심 세고, 남한테 기대는 법을 몰라.' },
-    { line: '네 일간은 乙(을목) — 바람에 휘어도 안 꺾이는 덩굴이야. 유연한데 속은 질겨.' },
-    { line: '네 일간은 丙(병화) — 환한 태양이야. 표현이 확실하고 뒤끝이 없어.' },
-    { line: '네 일간은 丁(정화) — 촛불 같은 불꽃이야. 섬세하고 한 번 꽂히면 오래 가.' },
-    { line: '네 일간은 戊(무토) — 묵직한 큰 산이야. 속을 잘 안 보여주고, 한 번 정하면 안 바꿔.' },
-    { line: '네 일간은 己(기토) — 포근한 논밭이야. 챙겨주는 걸 좋아하고 속앓이를 많이 해.' },
-    { line: '네 일간은 庚(경금) — 단단한 쇠야. 결단이 빠르고 말이 직설적이지.' },
-    { line: '네 일간은 辛(신금) — 정교한 보석이야. 예민하고 자기 기준이 높아.' },
-    { line: '네 일간은 壬(임수) — 넓은 바다야. 속이 깊고 흐름을 타는 사람이지.' },
-    { line: '네 일간은 癸(계수) — 고요한 이슬비야. 생각이 많고 여린 구석이 있어.' }
+    { line: '일간은 甲(갑목) — 하늘로 곧게 뻗은 큰 나무예요. 자존심이 강하고, 혼자 버티는 데 익숙한 분이시네요.' },
+    { line: '일간은 乙(을목) — 바람에 휘어도 꺾이지 않는 덩굴이에요. 부드러워 보여도 속은 참 단단하시네요.' },
+    { line: '일간은 丙(병화) — 환하게 빛나는 태양이에요. 마음이 따뜻하고 표현이 솔직한 분이세요.' },
+    { line: '일간은 丁(정화) — 은은한 촛불 같은 불꽃이에요. 섬세하고 한 번 마음이 가면 오래 간직하세요.' },
+    { line: '일간은 戊(무토) — 묵직한 큰 산이에요. 속마음을 쉽게 드러내진 않지만, 한 번 정한 마음은 깊어요.' },
+    { line: '일간은 己(기토) — 포근한 논밭이에요. 상대를 챙겨주는 걸 좋아하고 혼자 속앓이를 많이 하시네요.' },
+    { line: '일간은 庚(경금) — 단단한 쇠예요. 결단이 빠르고 솔직담백한 매력을 지니셨어요.' },
+    { line: '일간은 辛(신금) — 정교하게 다듬어진 보석이에요. 섬세하고 자신만의 기준이 뚜렷하세요.' },
+    { line: '일간은 壬(임수) — 넓고 깊은 바다예요. 생각이 깊고 흐름을 잘 읽는 분이시네요.' },
+    { line: '일간은 癸(계수) — 고요한 이슬비예요. 여리고 다정한 만큼 마음속에 생각이 참 많으시겠어요.' }
   ];
   const LACK_LINES = {
-    0: '뿌리(목)가 약해. 시작은 하는데 지치는 걸 잘 타.',
-    1: '불(화)이 부족해. 속으로 삭이는 대신 표현을 해야 해.',
-    2: '흙(토)이 부족해. 마음의 자리가 자주 흔들려.',
-    3: '쇠(금)이 부족해. 끊어야 할 걸 못 끊고 미련을 남겨.',
-    4: '물(수)이 부족해. 혼자 삼키는 말이 많아.'
+    0: '뿌리(목) 기운이 조금 약해요. 시작은 잘하시는데 중간에 지치기 쉬우세요.',
+    1: '불(화) 기운이 조금 부족해요. 속으로 삭이기보다 마음을 표현해 주시면 좋아요.',
+    2: '흙(토) 기운이 조금 부족해요. 마음의 중심이 흔들릴 때가 잦으실 수 있어요.',
+    3: '쇠(금) 기운이 조금 부족해요. 정리해야 할 마음에도 쉽게 미련이 남는 편이에요.',
+    4: '물(수) 기운이 조금 부족해요. 혼자 삼키는 말이 많으셨을 거예요.'
   };
   const DOM_LINES = {
-    0: '목이 넘쳐. 하고 싶은 게 많고 고집도 세.',
-    1: '불이 넘쳐. 화끈한데 감정 기복도 그만큼 커.',
-    2: '흙이 넘쳐. 묵직한데 생각이 굳어질 때가 있어.',
-    3: '쇠가 넘쳐. 칼같이 자르는 대신 스스로를 다그쳐.',
-    4: '물이 넘쳐. 생각이 깊은 만큼 상처도 깊게 받아.'
+    0: '목 기운이 풍성해요. 하고 싶은 것도 많고 추진력이 좋으세요.',
+    1: '불 기운이 풍성해요. 열정적인 만큼 감정선도 섬세하게 오르내려요.',
+    2: '토 기운이 풍성해요. 묵직하고 믿음직스럽지만 생각이 깊어져 망설일 때가 있어요.',
+    3: '금 기운이 풍성해요. 깔끔하고 단단한 대신 스스로를 다그치는 면도 있어요.',
+    4: '수 기운이 풍성해요. 생각이 깊은 만큼 상대의 말에 상처도 깊게 받으실 수 있어요.'
   };
   const LACK_FX = { 0: 'leaves', 1: 'fire', 2: 'sparkle', 3: 'flash', 4: 'rain' };
   const THEME_BY_ELEM = { 0: 'wood', 1: 'fire', 2: 'earth', 3: 'metal', 4: 'water' };
@@ -324,25 +324,25 @@
     return ko + '(' + M.ELEM_HANJA[idx] + ')' + josa(ko, pair).slice(ko.length);
   }
 
-  function stemRelLine(s, o, rel) {
+  function stemRelLine(s, o, rel, who) {
     const sh = M.STEMS[s.dayStem], oh = M.STEMS[o.dayStem];
     const sko = M.STEMS_KO[s.dayStem] + M.ELEM_KO[M.STEM_ELEM[s.dayStem]];
     const oko = M.STEMS_KO[o.dayStem] + M.ELEM_KO[M.STEM_ELEM[o.dayStem]];
-    if (rel.type === '천간합') return `그 사람 일간은 ${oh}(${oko}). 너 ${sh}랑 ${oh}는 천간합이야 — 자석처럼 붙는 한 쌍. 이게 제일 강한 인연의 끈이지.`;
-    if (rel.type === '상생') return `그 사람 일간은 ${oh}(${oko}). 너 ${sh}(${sko})랑은 서로 살려주는 상생이야. 부족한 걸 채워주는 사이지.`;
-    if (rel.type === '상극') return `그 사람 일간은 ${oh}(${oko}). 너 ${sh}(${sko})랑은 ${rel.label}… 솔직히 말할게. 서로 누르는 기운이야. 좋아서 끌렸는데 자꾸 상처를 줬을 거야.`;
-    return `그 사람 일간은 ${oh}(${oko}). 너 ${sh}랑 같은 기운(비화)이야. 닮아서 편한데, 둘 다 안 지면 한쪽이 먼저 돌아서지.`;
+    if (rel.type === '천간합') return `그 사람 일간은 ${oh}(${oko}). ${who}의 ${sh}랑 ${oh}는 천간합이에요 — 자석처럼 끌리는 한 쌍이라, 인연의 끈이 참 강해요.`;
+    if (rel.type === '상생') return `그 사람 일간은 ${oh}(${oko}). ${who}의 ${sh}(${sko})랑은 서로 살려주는 상생이라, 부족한 점을 채워주는 사이예요.`;
+    if (rel.type === '상극') return `그 사람 일간은 ${oh}(${oko}). ${who}의 ${sh}(${sko})랑은 ${rel.label}… 솔직하게 말씀드릴게요. 서로 누르는 기운이라 좋아서 끌려도 마음이 다치기 쉬웠을 거예요.`;
+    return `그 사람 일간은 ${oh}(${oko}). ${who}의 ${sh}랑 같은 기운(비화)이에요. 닮아서 편안하지만, 둘 다 양보가 어렵다면 한쪽이 먼저 지칠 수 있어요.`;
   }
   function jijiLine(s, o, dr) {
     const b1 = M.BRANCHES[s.dayBranch], b2 = M.BRANCHES[o.dayBranch];
-    if (!dr) return `일지는 ${b1}·${b2} — 직접 엮이진 않았어. 근데 그게 오히려 계산 안 되는 끌림이야.`;
-    if (dr.type === '육합') return `일지 ${b1}·${b2} 육합이야. 인연의 끈이 아직 안 끊겼다는 제일 확실한 신호지.`;
-    if (dr.type === '반합') return `일지 ${dr.detail} — 다시 모이면 힘이 세지는 사이야.`;
-    if (dr.type === '충') return `일지 ${b1}·${b2}가 충이야. 끌리면서도 툭툭 부딪히는 사이 — 그래서 더 못 잊는 거야.`;
-    if (dr.type === '형') return `일지 ${b1}·${b2} ${dr.label}이야. 서로 애태우고 예민하게 굴었을 거야.`;
-    if (dr.type === '파') return `일지 ${b1}·${b2}가 파야. 애정은 있는데 신뢰가 자꾸 깨지는 사이.`;
-    if (dr.type === '해') return `일지 ${b1}·${b2}가 해야. 은근히 서운하게 만드는 구석이 있어.`;
-    return `일지가 ${b1}·${b2}로 같은 기운. 닮아서 좋은데, 변화가 없어서 답답할 때도 있어.`;
+    if (!dr) return `일지는 ${b1}·${b2} — 직접 엮이진 않았지만, 오히려 계산 없이 끌리는 인연이에요.`;
+    if (dr.type === '육합') return `일지 ${b1}·${b2} 육합이에요. 인연의 끈이 아직 이어져 있다는 따뜻한 신호예요.`;
+    if (dr.type === '반합') return `일지 ${dr.detail} — 다시 모이면 서로에게 힘이 되는 자리예요.`;
+    if (dr.type === '충') return `일지 ${b1}·${b2}가 충이에요. 끌리면서도 툭툭 부딪히기 쉬워서, 그래서 더 쉽게 못 잊으셨을 거예요.`;
+    if (dr.type === '형') return `일지 ${b1}·${b2} ${dr.label}이에요. 서로 애가 타고 예민해졌던 순간들이 많았을 거예요.`;
+    if (dr.type === '파') return `일지 ${b1}·${b2}가 파예요. 마음은 있는데 믿음이 살짝 흔들리기 쉬운 사이예요.`;
+    if (dr.type === '해') return `일지 ${b1}·${b2}가 해예요. 작은 말에도 은근히 서운함이 쌓이기 쉬워요.`;
+    return `일지가 ${b1}·${b2}로 같은 기운이에요. 닮아서 편한 대신 변화가 적어 답답할 때도 있어요.`;
   }
 
   function selfInternalRelation(summary) {
@@ -356,24 +356,25 @@
     return best;
   }
 
-  function bandBubble(compat) {
+  function bandBubble(compat, call) {
     if (!compat) return '';
-    if (compat.grade === 'destiny') return `이건 거의 반쯤 돌아온 인연이야. 재회 확률 ${compat.prob}%… 솔직히 나도 놀랐어.`;
-    if (compat.grade === 'warm') return `궁합 ${compat.total}점, 재회 확률 ${compat.prob}%. 가능성 충분해. 근데 순서를 틀리면 다 틀어져.`;
-    if (compat.grade === 'flicker') return `궁합 ${compat.total}점, 재회 확률 ${compat.prob}%. 끊어진 건 아닌데… 때가 있어.`;
-    return `솔직히 말할게. 궁합 ${compat.total}점, 재회 확률 ${compat.prob}%. 지금은 문이 닫혀 있어.`;
+    const prefix = call ? call + ', ' : '';
+    if (compat.grade === 'destiny') return `${prefix}이건 다시 이어질 기운이 참 강한 인연이에요. 재회 확률 ${compat.prob}%… 저도 보면서 미소가 지어지네요.`;
+    if (compat.grade === 'warm') return `궁합 ${compat.total}점, 재회 확률 ${compat.prob}%예요. 가능성은 충분하지만, 다가가는 순서가 참 중요해요.`;
+    if (compat.grade === 'flicker') return `궁합 ${compat.total}점, 재회 확률 ${compat.prob}%예요. 인연이 완전히 끊어진 건 아니에요. 조금만 기다리며 때를 살펴봐요.`;
+    return `솔직하게 말씀드릴게요. 궁합 ${compat.total}점, 재회 확률 ${compat.prob}%로 지금은 문이 잠시 닫혀 있는 흐름이에요.`;
   }
 
   function monthLabel(mo) { return `${mo.y}년 ${mo.m}월(${mo.ganji}월)`; }
 
-  function goldenBubble(golden, hasOther) {
+  function goldenBubble(golden, hasOther, who) {
     const b0 = golden.best[0], b1 = golden.best[1];
-    const who = hasOther ? '네가 먼저 연락해도 되는 때' : '다음 인연이 문을 두드리는 때';
+    const lead = hasOther ? `${who}께서 먼저 연락해 보시면 좋은 때` : '다음 인연이 문을 두드리는 때';
     let first;
-    if (b0.reasons.length) first = `${who}는 ${monthLabel(b0)} — ${b0.reasons[0]}. 이때가 제일 세게 열려.`;
-    else if (b0.score <= 0) first = `솔직히 다음 몇 달은 참는 게 이득이야. 그래도 굳이 꼽자면 ${monthLabel(b0)}에 문이 조금 열려.`;
-    else first = `${who}는 ${monthLabel(b0)}. 기운이 네 편으로 돌아서는 달이야.`;
-    const second = b1 ? `두 번째 문은 ${monthLabel(b1)}${b1.reasons.length ? ' — ' + b1.reasons[0] : ''}.` : '';
+    if (b0.reasons.length) first = `${lead}는 ${monthLabel(b0)} — ${b0.reasons[0]}. 이때 기운이 가장 따뜻하게 열려요.`;
+    else if (b0.score <= 0) first = `다음 몇 달은 잠시 마음을 아끼시는 게 좋아요. 그래도 굳이 꼽자면 ${monthLabel(b0)}에 문이 살짝 열려요.`;
+    else first = `${lead}는 ${monthLabel(b0)}예요. 기운이 ${who} 편으로 부드럽게 돌아서는 달이에요.`;
+    const second = b1 ? `두 번째 좋은 시기는 ${monthLabel(b1)}${b1.reasons.length ? ' — ' + b1.reasons[0] : ''}예요.` : '';
     return [first, second];
   }
 
@@ -518,9 +519,12 @@
     const stemHan = M.STEMS[ds];
     const stemElemHan = M.ELEM_HANJA[M.STEM_ELEM[ds]];
 
+    const rawName = (result.inputs && result.inputs.name) ? result.inputs.name.trim() : '';
+    const callName = rawName ? `${rawName}님` : '';
+    const whoName = callName || '당신';
     const cuts = [];
 
-    /* --- 1화: 오프닝 (사용자 지정 반말 오프너) --- */
+    /* --- 1화: 오프닝 (이름으로 상냥하게 호명) --- */
     cuts.push({
       narration: (other ? '제1화 · 사주에 남은 이름' : '제1화 · 아직 남은 이름'), theme: 'night', fx: ['sparkle', 'petals'], seed: 11,
       chars: [
@@ -528,16 +532,16 @@
         { g: partnerG, expr: 'smile', slide: 'right', main: true }
       ],
       bubbles: [
-        { who: (other ? '그 사람' : '운명의 인연'), text: '야, 아직도 그 사람 생각나지?', big: true }
+        { who: (other ? '운명의 안내자' : '운명의 안내자'), text: callName ? `${callName}, 아직도 그 사람 생각나세요?` : '혹시 아직도 그 사람 생각나세요?', big: true }
       ]
     });
 
     /* --- 2화: 일간 공개 --- */
     const opener2 = other
-      ? '네 사주 보니까… 그냥 끝난 인연이 아닌데?'
-      : '네 사주 보니까… 아직 못 보낸 인연이 있나 봐?';
+      ? `${whoName} 사주를 보니까… 그냥 끝난 인연이 아닌 것 같아요.`
+      : `${whoName} 사주를 보니까… 아직 마음에 남아 있는 인연이 있으신가 봐요.`;
     cuts.push({
-      narration: '제2화 · 네 일간이 말을 걸었다', theme: 'hanji', fx: ['sparkle'], seed: 23,
+      narration: `제2화 · ${whoName}의 일간이 건네는 말`, theme: 'hanji', fx: ['sparkle'], seed: 23,
       chars: [
         { g: selfG, expr: 'surprise', slide: 'left' },
         { g: partnerG, expr: 'resolve', slide: 'right', main: true }
@@ -545,18 +549,18 @@
       stat: `일간 <b>${stemHan}${stemElemHan}</b> · ${self.dayPolarity} · ${self.zodiac}띠`,
       bubbles: [
         { who: '운명의 안내자', text: opener2, big: true },
-        { who: '운명의 안내자', text: stemInfo.line }
+        { who: '운명의 안내자', text: `${whoName}의 ${stemInfo.line}` }
       ]
     });
 
     /* --- 3화: 오행 진단 --- */
     cuts.push({
-      narration: '제3화 · 네 안에 없는 기운', theme: THEME_BY_ELEM[el.lack], fx: [LACK_FX[el.lack]], seed: 37,
+      narration: `제3화 · ${whoName} 안에 담긴 기운`, theme: THEME_BY_ELEM[el.lack], fx: [LACK_FX[el.lack]], seed: 37,
       chars: [{ g: selfG, expr: 'tender', slide: 'center', main: true }],
       stat: `${M.ELEM_HANJA[el.dominant]} ${el.percent[el.dominant]}% · ${M.ELEM_HANJA[el.lack]} ${el.percent[el.lack]}%`,
       bubbles: [
-        { who: '운명의 안내자', text: `네 사주엔 ${elemKo(el.dominant)} 기운이 ${el.percent[el.dominant]}%로 제일 세. ${DOM_LINES[el.dominant]}` },
-        { who: '운명의 안내자', text: `반대로 ${elemJosa(el.lack, '은는')} ${el.percent[el.lack]}%뿐이야. ${LACK_LINES[el.lack]}` }
+        { who: '운명의 안내자', text: `${whoName} 사주엔 ${elemKo(el.dominant)} 기운이 ${el.percent[el.dominant]}%로 가장 강해요. ${DOM_LINES[el.dominant]}` },
+        { who: '운명의 안내자', text: `반대로 ${elemJosa(el.lack, '은는')} ${el.percent[el.lack]}%뿐이에요. ${LACK_LINES[el.lack]}` }
       ]
     });
 
@@ -571,7 +575,7 @@
         ],
         stat: `천간 ${compat.stemRel.type} · 일지 ${compat.dayRelation ? compat.dayRelation.label : '무관'}`,
         bubbles: [
-          { who: '운명의 안내자', text: stemRelLine(self, other, compat.stemRel) },
+          { who: '운명의 안내자', text: stemRelLine(self, other, compat.stemRel, whoName) },
           { who: '운명의 안내자', text: jijiLine(self, other, compat.dayRelation) }
         ]
       });
@@ -584,8 +588,8 @@
         ],
         stat: `일주 ${M.STEMS[ds]}${M.BRANCHES[self.dayBranch]}`,
         bubbles: [
-          { who: '운명의 안내자', text: '그 사람 생년월일을 아직 몰라도 돼. 네 사주만 봐도 다음 인연의 문이 어디인지 보여.' },
-          { who: '운명의 안내자', text: `네 일주 ${M.STEMS[ds]}${M.BRANCHES[self.dayBranch]} — ${M.STEMS_KO[ds]}${M.ELEM_KO[M.STEM_ELEM[ds]]} 일간에 ${M.BRANCHES_KO[self.dayBranch]}${M.ELEM_KO[M.BRANCH_ELEM[self.dayBranch]]} 일지. 이 결을 채워줄 사람이 다음 문 앞에 있어.` }
+          { who: '운명의 안내자', text: '그 사람 생년월일을 아직 모르셔도 괜찮아요. 본인 사주만 봐도 다음 인연의 문이 어디인지 보여요.' },
+          { who: '운명의 안내자', text: `${whoName}의 일주는 ${M.STEMS[ds]}${M.BRANCHES[self.dayBranch]} — ${M.STEMS_KO[ds]}${M.ELEM_KO[M.STEM_ELEM[ds]]} 일간에 ${M.BRANCHES_KO[self.dayBranch]}${M.ELEM_KO[M.BRANCH_ELEM[self.dayBranch]]} 일지예요. 이 결을 따뜻하게 채워줄 분이 다음 문 앞에 있어요.` }
         ]
       });
     }
@@ -600,7 +604,7 @@
           { g: partnerG, expr: g === 'destiny' ? 'smile' : (g === 'warm' ? 'resolve' : (g === 'closed' ? 'resolve' : 'tender')), slide: 'right', main: true }
         ],
         gauge: { score: compat.total, prob: compat.prob, label: compat.gradeLabel },
-        bubbles: [{ who: '운명의 안내자', text: bandBubble(compat), big: true }]
+        bubbles: [{ who: '운명의 안내자', text: bandBubble(compat, callName), big: true }]
       });
 
       /* --- 6화: 걸림돌과 강한 끈 --- */
@@ -609,12 +613,12 @@
       const strongPos = rels.find(function (r) { return r.score >= 10; });
       const negs = rels.filter(function (r) { return r.score <= -4; });
       const b6 = [];
-      if (chung) b6.push(`제일 큰 걸림돌은 ${chung.detail}. 좋으면 확 끌리는데, 한 번 부딪히면 서로 다칠 때까지 물고 늘어져.`);
-      else if (negs.length) b6.push(`걸림돌은 ${negs[0].detail}. 좋아도 자꾸 여기서 어긋나.`);
-      else b6.push('두 사람 사이에 뾰족한 충은 없어. 오히려 그게 함정이야 — 편해서 한 사람이 방심하거든.');
-      if (strongPos && strongPos.type !== '비화') b6.push(`반대로 가장 강한 끈은 ${strongPos.detail}. ${strongPos.type === '육합' || strongPos.type === '반합' ? '이게 있어서 아직 못 보내는 거야.' : '다시 모이면 힘이 세지는 자리야.'}`);
-      else if (compat.compNotes.length) b6.push(`기운으로 보면 ${compat.compNotes[0]} — 다른 결이라서 끌린 거야.`);
-      else b6.push('오행으로도 서로 닮은 구석이 많아. 부족한 걸 서로 채워주진 못하니까 말로 꼭 해줘야 해.');
+      if (chung) b6.push(`가장 큰 걸림돌은 ${chung.detail}이에요. 좋으면 깊이 끌리는데, 한 번 부딪히면 서로 마음이 아플 수 있어요.`);
+      else if (negs.length) b6.push(`조심할 부분은 ${negs[0].detail}이에요. 마음이 좋아도 자꾸 여기서 엇갈릴 수 있어요.`);
+      else b6.push('두 사람 사이에 큰 충은 없어요. 오히려 너무 편해서 서로 방심하기 쉬운 점이 포인트예요.');
+      if (strongPos && strongPos.type !== '비화') b6.push(`반대로 가장 강한 끈은 ${strongPos.detail}이에요. ${strongPos.type === '육합' || strongPos.type === '반합' ? '이게 있어서 아직 마음이 쉽게 놓이지 않는 거예요.' : '다시 모이면 힘이 커지는 자리예요.'}`);
+      else if (compat.compNotes.length) b6.push(`기운으로 보면 ${compat.compNotes[0]} — 서로 다른 결이라 더 끌리신 거예요.`);
+      else b6.push('오행으로도 서로 닮은 구석이 많아요. 부족한 부분은 말로 따뜻하게 표현해 주시면 좋아요.');
       cuts.push({
         narration: '제6화 · 끊을 수 없는 것, 끊어야 할 것', theme: 'storm', fx: [chung ? 'crack' : (strongPos ? 'hearts' : 'rain')], seed: 67,
         chars: [
@@ -629,21 +633,21 @@
         narration: '제5화 · 숫자로 보는 인연', theme: 'gauge', fx: ['flash'], seed: 53,
         chars: [{ g: selfG, expr: 'tender', slide: 'center', main: true }],
         gauge: { score: soloIdx, prob: soloIdx, label: '다음 인연 지수', solo: true },
-        bubbles: [{ who: '운명의 안내자', text: `상대 생년월일을 넣으면 2인 궁합까지 보여줄게. 지금은 네 사주만으로 본 다음 인연 지수는 ${soloIdx}점이야.` }]
+        bubbles: [{ who: '운명의 안내자', text: `상대 생년월일을 넣으시면 2인 궁합까지 봐드릴게요. 지금은 ${whoName} 사주만으로 본 다음 인연 지수가 ${soloIdx}점이에요.` }]
       });
       const r = selfInternalRelation(self);
       cuts.push({
         narration: '제6화 · 끊을 수 없는 것, 끊어야 할 것', theme: 'storm', fx: [r && r.score < 0 ? 'crack' : 'sparkle'], seed: 67,
         chars: [{ g: selfG, expr: 'resolve', slide: 'center', main: true }],
         bubbles: [
-          { who: '운명의 안내자', text: r ? `네 사주 안에 이미 ${josa(r.detail, '이가')} 있어. 그래서 인연이 들어올 때도 비슷한 패턴이 반복돼.` : '네 사주 안에 뾰족한 충은 없어. 근데 그만큼 감정이 밋밋해지기 쉬워.' },
-          { who: '운명의 안내자', text: `그 사람 생년월일을 알면 ${M.ELEM_KO[self.elements.lack]} 부족을 누가 채워주는지까지 정확히 짚어줄 수 있어.` }
+          { who: '운명의 안내자', text: r ? `${whoName} 사주 안에 이미 ${josa(r.detail, '이가')} 있어요. 그래서 인연이 들어올 때도 비슷한 패턴이 반복되기 쉬워요.` : `${whoName} 사주 안에 뾰족한 충은 없어요. 다만 감정이 잔잔해지기 쉬워 가끔 설렘이 필요해요.` },
+          { who: '운명의 안내자', text: `그 사람 생년월일을 아신다면 ${M.ELEM_KO[self.elements.lack]} 부족을 누가 채워주는지까지 더 정확히 짚어드릴 수 있어요.` }
         ]
       });
     }
 
     /* --- 7화: 골든타임 --- */
-    const gb = goldenBubble(golden, !!other);
+    const gb = goldenBubble(golden, !!other, whoName);
     cuts.push({
       narration: '제7화 · 골든타임', theme: 'dawn', fx: ['sparkle', 'petals'], seed: 71,
       chars: [
@@ -662,7 +666,7 @@
         { g: partnerG, expr: 'smile', slide: 'right', main: true }
       ],
       bubbles: [
-        { who: '운명의 안내자', text: '솔직히 여기까지가 빙산의 일각이야. 언제 먼저 연락해야 하는지, 그 사람 속마음이 지금 어디까지 왔는지… 네 사주로 풀린 진짜 이야기는 뒤에 더 남아 있거든. 궁금하면 나머지 페이지도 살짝 열어 볼래?', big: true }
+        { who: '운명의 안내자', text: `솔직히 여기까지가 빙산의 일각이에요. 언제 먼저 연락하면 좋을지, 그 사람 속마음이 지금 어디까지 왔는지… ${whoName} 사주로 풀린 진짜 이야기는 뒤에 더 많이 남아 있어요. 궁금하시면 나머지 페이지도 살짝 열어 보실래요?`, big: true }
       ],
       cta: true
     });
@@ -727,15 +731,15 @@
       const fxHtml = (c.fx || []).map(function (f) { return effectSvg(f, c.seed + f.length); }).join('');
       const cta = c.cta ? `<div class="wt-cta-card">
           <p class="wt-cta-kicker">20-PAGE REPORT · 나머지 이야기</p>
-          <h4 class="wt-cta-title">네 사주로 풀린 진짜 이야기, 20쪽에 담아 뒀어</h4>
+          <h4 class="wt-cta-title">${esc((result.inputs && result.inputs.name) ? result.inputs.name.trim() + '님' : '당신')}의 진짜 이야기, 20쪽에 담아 두었어요</h4>
           <ul class="wt-cta-list">
-            <li>사주 원국표 · 오행 차트 · 십신으로 보는 네 성격</li>
+            <li>사주 원국표 · 오행 차트 · 십신으로 보는 나의 성격</li>
             <li>두 사람의 궁합 · 합충 · 재회 흐름과 골든타임</li>
             <li>2027년 월별 흐름 · 대운 · 언제 어떻게 다가갈지</li>
           </ul>
           <a href="#applyForm" class="wt-cta-btn" id="wtApplyBtn" data-wt-apply="1">나머지 이야기 보러 가기 →</a>
           <button type="button" class="wt-cta-sub" data-wt-recheck="1">다른 생년월일로 다시 보기</button>
-          <p class="wt-cta-note">궁금한 건 카카오톡이나 이메일로 편하게 물어봐도 돼. 네 사주에 맞춰서 차근차근 알려 줄게.</p>
+          <p class="wt-cta-note">궁금한 점은 카카오톡이나 이메일로 편하게 물어보세요. 사주에 맞춰 차근차근 안내해 드릴게요.</p>
         </div>` : '';
       return `<section class="wt-cut wt-theme--${c.theme}${idx === story.cuts.length - 1 ? ' is-final' : ''}" data-cut="${idx + 1}">
         <div class="wt-art">
