@@ -451,7 +451,7 @@ input:focus, select:focus, textarea:focus{border-color:var(--gold);outline:none;
   padding:3px 10px;border-radius:999px;margin-bottom:9px;
 }
 .wt-who::before{content:'✦';font-size:9px;color:#e7c5ff;}
-.wt-say{margin:0;font-size:15.5px;line-height:1.78;font-weight:400;color:#f5effa;letter-spacing:-.01em;word-break:keep-all;text-align:justify;text-justify:inter-word;}
+.wt-say{margin:0;font-size:15.5px;line-height:1.78;font-weight:400;color:#f5effa;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;text-align:left;}
 .wt-bubble.is-big .wt-say{font-size:16.5px;font-weight:600;line-height:1.72;color:#fff7e8;}
 
 /* 웹툰 게이지 */
