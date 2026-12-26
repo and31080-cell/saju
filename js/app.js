@@ -166,6 +166,52 @@
       grid.appendChild(btn);
     }
   }
+  function setNumericFieldsFromIso(hiddenId, isoValue) {
+    const yEl = $(hiddenId + '-y'), mEl = $(hiddenId + '-m'), dEl = $(hiddenId + '-d');
+    if (!yEl || !mEl || !dEl) return;
+    if (!isoValue) { yEl.value = ''; mEl.value = ''; dEl.value = ''; return; }
+    const parts = isoValue.split('-');
+    if (parts.length !== 3) return;
+    yEl.value = parts[0];
+    mEl.value = parts[1];
+    dEl.value = parts[2];
+  }
+  function bindDateNumericInputs(hiddenId, displayId) {
+    const yEl = $(hiddenId + '-y'), mEl = $(hiddenId + '-m'), dEl = $(hiddenId + '-d');
+    if (!yEl || !mEl || !dEl) return;
+    function syncHidden() {
+      const y = yEl.value.replace(/\D/g, '');
+      const m = mEl.value.replace(/\D/g, '');
+      const d = dEl.value.replace(/\D/g, '');
+      if (yEl.value !== y) yEl.value = y;
+      if (mEl.value !== m) mEl.value = m;
+      if (dEl.value !== d) dEl.value = d;
+      if (y.length === 4 && m.length >= 1 && d.length >= 1) {
+        const yi = parseInt(y, 10), mi = parseInt(m, 10), di = parseInt(d, 10);
+        const dt = new Date(yi, mi - 1, di);
+        if (yi >= 1900 && yi <= 2030 && dt.getFullYear() === yi && dt.getMonth() === mi - 1 && dt.getDate() === di) {
+          const mm = String(mi).padStart(2, '0');
+          const dd = String(di).padStart(2, '0');
+          $(hiddenId).value = y + '-' + mm + '-' + dd;
+          const displayEl = $(displayId);
+          if (displayEl) { displayEl.textContent = yi + '년 ' + mi + '월 ' + di + '일'; displayEl.classList.remove('picker-placeholder'); }
+          return;
+        }
+      }
+      if (!y && !m && !d) $(hiddenId).value = '';
+    }
+    yEl.addEventListener('input', function () {
+      syncHidden();
+      if (yEl.value.length === 4) mEl.focus();
+    });
+    mEl.addEventListener('input', function () {
+      syncHidden();
+      if (mEl.value.length === 2) dEl.focus();
+    });
+    dEl.addEventListener('input', syncHidden);
+    mEl.addEventListener('blur', function () { if (mEl.value.length === 1) { mEl.value = '0' + mEl.value; syncHidden(); } });
+    dEl.addEventListener('blur', function () { if (dEl.value.length === 1) { dEl.value = '0' + dEl.value; syncHidden(); } });
+  }
   function selectCalDay(d) {
     if (!calendarTarget) return;
     calSelectedDay = d;
@@ -173,9 +219,12 @@
     const dd = String(d).padStart(2, '0');
     const isoValue = calSelectedYear + '-' + mm + '-' + dd;
     $(calendarTarget.hiddenId).value = isoValue;
+    setNumericFieldsFromIso(calendarTarget.hiddenId, isoValue);
     const displayEl = $(calendarTarget.displayId);
-    displayEl.textContent = calSelectedYear + '년 ' + calSelectedMonth + '월 ' + d + '일';
-    displayEl.classList.remove('picker-placeholder');
+    if (displayEl) {
+      displayEl.textContent = calSelectedYear + '년 ' + calSelectedMonth + '월 ' + d + '일';
+      displayEl.classList.remove('picker-placeholder');
+    }
     closeCalendar();
   }
 
@@ -219,6 +268,7 @@
     if (!tUnknown && !time) { showError(errEl, '태어난 시간을 선택하시거나, 모르시면 <b>"시간 모름"</b>에 체크해주세요.'); return; }
 
     const userName = ($('e-name') ? $('e-name').value.trim() : '');
+    const exName = ($('e-ex-name') ? $('e-ex-name').value.trim() : '');
     const exBirth = $('e-ex-birth').value;
     const exGenderSel = (document.querySelector('input[name="e-ex-gender"]:checked') || {}).value || '';
     const exGender = exGenderSel || (g === '남자' ? '여자' : '남자');
@@ -235,7 +285,7 @@
       return;
     }
     const golden = M.goldenTimes(selfSum, otherSum, new Date());
-    checkResult = { self: selfSum, other: otherSum, compat: compat, golden: golden, inputs: { name: userName, gender: g, calendar: cal, birth: birth, time: time, hourUnknown: tUnknown, exBirth: exBirth, exGender: exGender } };
+    checkResult = { self: selfSum, other: otherSum, compat: compat, golden: golden, inputs: { name: userName, exName: exName, gender: g, calendar: cal, birth: birth, time: time, hourUnknown: tUnknown, exBirth: exBirth, exGender: exGender } };
 
     const msResult = $('msResult');
     $('msChartMount').innerHTML = WB.renderChartCard(selfSum, otherSum, compat);
@@ -261,12 +311,14 @@
     if (!checkResult || !checkResult.inputs) return;
     const inp = checkResult.inputs;
     if (inp.name && $('f-name') && !$('f-name').value.trim()) $('f-name').value = inp.name;
+    if (inp.exName && $('f-ex-name') && !$('f-ex-name').value.trim()) $('f-ex-name').value = inp.exName;
     if (inp.gender) setRadioByValue('gender', inp.gender);
     if (inp.calendar) setRadioByValue('calendar', inp.calendar);
     if (inp.birth) {
       $('f-birth').value = inp.birth;
+      setNumericFieldsFromIso('f-birth', inp.birth);
       const parts = inp.birth.split('-').map(Number);
-      const dEl = $('birthDisplay'); dEl.textContent = parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일'; dEl.classList.remove('picker-placeholder');
+      const dEl = $('birthDisplay'); if (dEl) { dEl.textContent = parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일'; dEl.classList.remove('picker-placeholder'); }
     }
     if (inp.hourUnknown) {
       $('f-time-unknown').checked = true;
@@ -280,8 +332,9 @@
     }
     if (inp.exBirth) {
       $('f-ex-birth').value = inp.exBirth;
+      setNumericFieldsFromIso('f-ex-birth', inp.exBirth);
       const parts = inp.exBirth.split('-').map(Number);
-      const dEl = $('exBirthDisplay'); dEl.textContent = parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일'; dEl.classList.remove('picker-placeholder');
+      const dEl = $('exBirthDisplay'); if (dEl) { dEl.textContent = parts[0] + '년 ' + parts[1] + '월 ' + parts[2] + '일'; dEl.classList.remove('picker-placeholder'); }
       setRadioByValue('exGender', inp.exGender || '');
       $('int-reunion').checked = true;
       $('int-match').checked = true;
@@ -362,6 +415,7 @@
       planLabel: (PLANS[selectedPlan] || {}).label || '',
       interests: interests,
       reunionWish: $('int-reunion').checked,
+      exName: $('int-reunion').checked && $('f-ex-name') ? $('f-ex-name').value.trim() : '',
       exGender: $('int-reunion').checked ? ((document.querySelector('input[name=exGender]:checked') || {}).value || '') : '',
       exBirth: $('int-reunion').checked ? $('f-ex-birth').value : '',
       breakup: $('int-reunion').checked ? $('f-breakup').value.trim() : '',
@@ -745,6 +799,10 @@
     bindTrigger('birthTrigger', function () { openCalendar('f-birth', 'birthDisplay'); });
     bindTrigger('exBirthTrigger', function () { openCalendar('f-ex-birth', 'exBirthDisplay'); });
     bindTrigger('timeTrigger', function () { openTimeModal('f-time', 'timeDisplay'); });
+    bindDateNumericInputs('e-birth', 'eBirthDisplay');
+    bindDateNumericInputs('e-ex-birth', 'eExBirthDisplay');
+    bindDateNumericInputs('f-birth', 'birthDisplay');
+    bindDateNumericInputs('f-ex-birth', 'exBirthDisplay');
 
     // time unknown toggles
     $('e-time-unknown').addEventListener('change', function () {

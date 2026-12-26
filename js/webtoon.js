@@ -520,19 +520,21 @@
     const stemElemHan = M.ELEM_HANJA[M.STEM_ELEM[ds]];
 
     const rawName = (result.inputs && result.inputs.name) ? result.inputs.name.trim() : '';
+    const rawExName = (result.inputs && result.inputs.exName) ? result.inputs.exName.trim() : '';
     const callName = rawName ? `${rawName}님` : '';
     const whoName = callName || '당신';
+    const exCall = rawExName ? `${rawExName}님` : '그 사람';
     const cuts = [];
 
     /* --- 1화: 오프닝 (이름으로 상냥하게 호명) --- */
     cuts.push({
-      narration: (other ? '제1화 · 사주에 남은 이름' : '제1화 · 아직 남은 이름'), theme: 'night', fx: ['sparkle', 'petals'], seed: 11,
+      narration: (other ? `제1화 · 사주에 남은 ${exCall}` : '제1화 · 아직 남은 이름'), theme: 'night', fx: ['sparkle', 'petals'], seed: 11,
       chars: [
         { g: selfG, expr: 'tender', slide: 'left' },
         { g: partnerG, expr: 'smile', slide: 'right', main: true }
       ],
       bubbles: [
-        { who: (other ? '운명의 안내자' : '운명의 안내자'), text: callName ? `${callName}, 아직도 그 사람 생각나세요?` : '혹시 아직도 그 사람 생각나세요?', big: true }
+        { who: '운명의 안내자', text: callName ? `${callName}, 아직도 ${exCall} 생각나세요?` : `혹시 아직도 ${exCall} 생각나세요?`, big: true }
       ]
     });
 
@@ -568,7 +570,7 @@
     if (other && compat) {
       const positive = compat.stemRel.type !== '상극' && compat.stemRel.type !== '비화' && (!compat.dayRelation || compat.dayRelation.score > -8);
       cuts.push({
-        narration: '제4화 · 그 사람의 사주', theme: 'plum', fx: [positive ? 'hearts' : 'crack'], seed: 41,
+        narration: `제4화 · ${exCall}의 사주`, theme: 'plum', fx: [positive ? 'hearts' : 'crack'], seed: 41,
         chars: [
           { g: selfG, expr: positive ? 'surprise' : 'resolve', slide: 'left' },
           { g: partnerG, expr: positive ? 'tender' : 'resolve', slide: 'right', main: true }
@@ -666,14 +668,14 @@
         { g: partnerG, expr: 'smile', slide: 'right', main: true }
       ],
       bubbles: [
-        { who: '운명의 안내자', text: `솔직히 여기까지가 빙산의 일각이에요. 언제 먼저 연락하면 좋을지, 그 사람 속마음이 지금 어디까지 왔는지… ${whoName} 사주로 풀린 진짜 이야기는 뒤에 더 많이 남아 있어요. 궁금하시면 나머지 페이지도 살짝 열어 보실래요?`, big: true }
+        { who: '운명의 안내자', text: `솔직히 여기까지가 빙산의 일각이에요. 언제 먼저 연락하면 좋을지, ${exCall} 속마음이 지금 어디까지 왔는지… ${whoName} 사주로 풀린 진짜 이야기는 뒤에 더 많이 남아 있어요. 궁금하시면 나머지 페이지도 살짝 열어 보실래요?`, big: true }
       ],
       cta: true
     });
 
     const g0 = golden.best[0];
     const title = other
-      ? '사주에 남은 그 이름'
+      ? (rawExName ? `사주에 남은 ${rawExName}님` : '사주에 남은 그 이름')
       : '아직 오지 않은 그 이름';
     const subtitle = other
       ? `${M.STEMS[ds]}${M.ELEM_HANJA[M.STEM_ELEM[ds]]} 일간 × ${M.STEMS[other.dayStem]}${M.ELEM_HANJA[M.STEM_ELEM[other.dayStem]]} 일간 — 궁합 ${compat.total}점 · 재회 확률 ${compat.prob}%`
@@ -695,7 +697,7 @@
     const rows = g.solo
       ? [{ label: '다음 인연 지수', v: g.score, max: 100, unit: '점' }]
       : [{ label: '궁합 점수', v: g.score, max: 100, unit: '점' }, { label: '재회 확률', v: g.prob, max: 100, unit: '%' }];
-    return `<div class="wt-gauge" aria-label="웹툰 점수 게이지">
+    return `<div class="wt-gauge" aria-label="인연 점수 게이지">
       ${rows.map(function (r) {
         return `<div class="wt-gauge-row">
           <div class="wt-gauge-head"><span>${r.label}</span><b><span class="wt-count" data-to="${r.v}">0</span>${r.unit}</b></div>
@@ -754,7 +756,7 @@
 
     return `<div class="wt-episode" id="wtEpisode">
       <div class="wt-cover">
-        <p class="wt-cover-kicker">MYEONGDANG WEBTOON · 제${story.episode}화</p>
+        <p class="wt-cover-kicker">MYEONGDANG STORY · 제${story.episode}화</p>
         <h3 class="wt-cover-title">${esc(story.title)}</h3>
         <p class="wt-cover-sub">${esc(story.subtitle)}</p>
         <div class="wt-cover-chips">${story.chips.map(function (c) { return `<span>${esc(c)}</span>`; }).join('')}</div>
