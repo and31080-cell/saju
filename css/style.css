@@ -186,6 +186,31 @@ input:focus, select:focus, textarea:focus{border-color:var(--gold);outline:none;
 .picker-placeholder{color:#7c7663;}
 .picker-icon{flex-shrink:0;opacity:.85;}
 
+/* numeric date input (YYYY / MM / DD + calendar button) */
+.date-num-row{display:flex;align-items:center;gap:6px;width:100%;}
+.date-num-box{
+  display:flex;align-items:center;gap:4px;
+  padding:0 10px;height:48px;border-radius:12px;
+  border:1px solid var(--line);background:var(--ink);
+  transition:border-color .2s;min-width:0;
+}
+.date-num-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.16);}
+.date-num-box.year{flex:1.45;}
+.date-num-box.md{flex:1;}
+.date-num-box input{
+  width:100%;min-width:0;border:none!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;margin:0;height:100%;
+  font-size:15px;color:var(--parchment);text-align:center;
+}
+.date-num-box span{font-size:13px;color:var(--parchment-dim);flex-shrink:0;}
+.date-num-cal-btn{
+  flex:0 0 48px;height:48px;border-radius:12px;
+  border:1px solid var(--line);background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color .2s, background .2s;
+}
+.date-num-cal-btn:hover{border-color:var(--gold);background:rgba(201,162,75,.08);}
+
 .picker-overlay{position:fixed;inset:0;background:rgba(8,8,16,0.88);z-index:400;display:none;align-items:center;justify-content:center;padding:18px;}
 .picker-box{background:var(--midnight);border:1px solid var(--line-strong);border-radius:20px;padding:24px;max-width:340px;width:100%;box-shadow:var(--shadow);}
 .picker-title{font-family:'Gowun Batang',serif;color:var(--gold-soft);font-size:16px;margin:0 0 16px;text-align:center;}
